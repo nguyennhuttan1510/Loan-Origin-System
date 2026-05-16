@@ -1,6 +1,5 @@
 package com.example.Loan.user.dto;
 
-import com.example.Loan.authentication.dto.AuthenticationRequest;
 import com.example.Loan.authentication.model.Role;
 import com.example.Loan.user.model.User;
 import jakarta.validation.constraints.NotNull;

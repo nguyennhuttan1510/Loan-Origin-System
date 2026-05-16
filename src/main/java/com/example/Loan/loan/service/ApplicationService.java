@@ -1,6 +1,5 @@
 package com.example.Loan.loan.service;
 
-import com.example.Loan.authentication.service.AuthService;
 import com.example.Loan.loan.dto.ApplicationRequest;
 import com.example.Loan.loan.dto.ApplicationResponse;
 import com.example.Loan.loan.dto.PosApplicationRequest;
@@ -38,7 +37,6 @@ public class ApplicationService {
 
     private final LoanApplicationRepository loanApplicationRepository;
     private final UserService userService;
-    private final AuthService authService;
     private final LoanProductService loanProductService;
     private final LoanApplicationMapper loanApplicationMapper;
     private final LoanEventPublisher loanEventPublisher;
@@ -64,7 +62,7 @@ public class ApplicationService {
     }
 
     public ApplicationResponse createStaffApplication(StaffApplicationRequest request, User staff) {
-        User borrower = authService.getOrRegister(request.getCustomer());
+        User borrower = userService.getOrRegister(request.getCustomer());
         LoanProduct loanProduct = loanProductService.getProduct(request.getProductId());
         Application application = Application.builder()
                 .applicationNumber(UUID.randomUUID().toString())
@@ -86,7 +84,7 @@ public class ApplicationService {
     }
 
     public ApplicationResponse createPosApplication(PosApplicationRequest request, User operator) {
-        User borrower = authService.getOrRegister(request.getCustomer());
+        User borrower = userService.getOrRegister(request.getCustomer());
         LoanProduct loanProduct = loanProductService.getProduct(request.getProductId());
         Application application = Application.builder()
                 .applicationNumber(UUID.randomUUID().toString())
@@ -108,7 +106,7 @@ public class ApplicationService {
 
     public ApplicationResponse createApplication(ApplicationRequest applicationRequest) {
         // get user or create new user
-        User user = authService.getOrRegister(applicationRequest.getUser());
+        User user = userService.getOrRegister(applicationRequest.getUser());
 
         LoanProduct loanProduct = loanProductService.getProduct(applicationRequest.getProductId());
         Application loanApplication = Application.builder()

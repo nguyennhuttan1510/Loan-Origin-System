@@ -77,4 +77,16 @@ public class UserService {
         return userRepository.existsUserByPhoneNumberAndNationalId(userRequest.getPhoneNumber(), userRequest.getNationalId());
     }
 
+    /** Look up client user by phone+nationalId, or create a new record if not found. */
+    public User getOrRegister(UserRequest userRequest) {
+        if (Boolean.TRUE.equals(checkUserExiting(userRequest))) {
+            return getUser(userRequest);
+        }
+        User user = new User();
+        // Password placeholder — authentication is handled by auth-service, not BFF
+        user.setPassword("__managed_by_auth_service__");
+        user.createUser(userRequest);
+        return register(user);
+    }
+
 }

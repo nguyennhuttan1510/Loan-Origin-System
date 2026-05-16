@@ -1,16 +1,16 @@
 package com.example.Loan.user.model;
 
-import com.example.Loan.authentication.model.Permission;
 import com.example.Loan.authentication.model.Role;
 import com.example.Loan.user.dto.UserRequest;
 import jakarta.persistence.*;
 import lombok.*;
-import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import org.springframework.security.core.GrantedAuthority;
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
+import org.springframework.security.core.userdetails.UserDetails;
 
+import java.util.Collection;
 import java.util.HashSet;
 import java.util.Set;
-
-import static org.hibernate.validator.internal.util.Contracts.assertTrue;
 
 @Entity
 @Table(name = "user")
@@ -19,7 +19,7 @@ import static org.hibernate.validator.internal.util.Contracts.assertTrue;
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
-public class User {
+public class User implements UserDetails {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
@@ -96,5 +96,23 @@ public class User {
     public Integer getHighestPriorityRole() {
         return roles.stream().map(Role::getPriority).min(Integer::compareTo).orElseThrow();
     }
+
+    // ==================== UserDetails ====================
+
+    @Override
+    public Collection<? extends GrantedAuthority> getAuthorities() {
+        return roles.stream()
+                .map(role -> new SimpleGrantedAuthority(role.getName()))
+                .toList();
+    }
+
+    @Override
+    public boolean isEnabled() {
+        return Boolean.TRUE.equals(active);
+    }
+
+    @Override public boolean isAccountNonExpired()  { return true; }
+    @Override public boolean isAccountNonLocked()   { return true; }
+    @Override public boolean isCredentialsNonExpired() { return true; }
 
 }
