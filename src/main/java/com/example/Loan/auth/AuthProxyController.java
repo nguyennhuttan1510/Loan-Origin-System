@@ -25,7 +25,7 @@ public class AuthProxyController {
     private final CookieUtil cookieUtil;
 
     /** Login: forward body → auth-service, set httpOnly cookie */
-    @PostMapping("/api/auth/login")
+    @PostMapping("/auth/login")
     public ResponseEntity<Void> login(@RequestBody Map<String, Object> body,
                                       HttpServletResponse response) {
         AuthServiceResponse auth = authServiceClient.post()
@@ -39,7 +39,7 @@ public class AuthProxyController {
     }
 
     /** Register end-user: forward body → auth-service, set cookie (auto-login) */
-    @PostMapping("/api/auth/register/end-user")
+    @PostMapping("/auth/register/end-user")
     public ResponseEntity<Void> registerEndUser(@RequestBody Map<String, Object> body,
                                                 HttpServletResponse response) {
         AuthServiceResponse auth = authServiceClient.post()
@@ -56,7 +56,7 @@ public class AuthProxyController {
      * Refresh: extract refresh_token cookie → send as JSON body to auth-service
      * → rotate both cookies
      */
-    @PostMapping("/api/auth/refresh")
+    @PostMapping("/auth/refresh")
     public ResponseEntity<Void> refresh(HttpServletRequest request,
                                         HttpServletResponse response) {
         String refreshToken = cookieUtil.getRefreshToken(request)
@@ -76,7 +76,7 @@ public class AuthProxyController {
      * Logout: forward access_token as Bearer header + refresh_token as body
      * → auth-service blacklists jti + revokes refresh token → BFF clears cookies
      */
-    @PostMapping("/api/auth/logout")
+    @PostMapping("/auth/logout")
     public ResponseEntity<Void> logout(HttpServletRequest request,
                                        HttpServletResponse response) {
         String accessToken  = cookieUtil.getAccessToken(request).orElse(null);
@@ -99,7 +99,7 @@ public class AuthProxyController {
      * Change password: forward Bearer + body → auth-service
      * auth-service revokes all sessions → BFF clears cookies → user must re-login
      */
-    @PostMapping("/api/auth/change-password")
+    @PostMapping("/auth/change-password")
     public ResponseEntity<Void> changePassword(@RequestBody Map<String, Object> body,
                                                HttpServletRequest request,
                                                HttpServletResponse response) {
