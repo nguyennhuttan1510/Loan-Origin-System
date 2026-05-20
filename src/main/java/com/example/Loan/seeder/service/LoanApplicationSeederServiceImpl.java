@@ -258,8 +258,7 @@ public class LoanApplicationSeederServiceImpl implements SeederService{
     }
 
     public Set<String> getValue(String key) {
-//        return redisTemplate.opsForValue().get(key);
-        return redisTemplate.keys("application:A");
+        return redisTemplate.keys("application:APP*");
     }
 
     public List<LoanApplicationSeed> getSeeder() {
