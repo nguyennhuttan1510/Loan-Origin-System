@@ -30,7 +30,7 @@ public class LoanService {
 
         Loan loan = Loan.builder()
                 .loanNumber(UUID.randomUUID().toString())
-                .borrower(application.getBorrower())
+                .borrower(application.getBorrowerId())
                 .loanProduct(loanProduct)
                 .approvedAmount(application.getRecommendedAmount())
                 .loanApplication(application)
