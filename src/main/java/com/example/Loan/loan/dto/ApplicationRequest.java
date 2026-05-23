@@ -1,7 +1,6 @@
 package com.example.Loan.loan.dto;
 
 import com.example.Loan.loan.model.Application;
-import com.example.Loan.user.dto.UserRequest;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotNull;
 import lombok.Data;
@@ -41,5 +40,5 @@ public class ApplicationRequest {
     * */
 
     @Valid
-    private UserRequest user;
+    private CustomerInfo user;
 }

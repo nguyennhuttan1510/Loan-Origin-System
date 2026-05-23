@@ -1,15 +1,15 @@
-package com.example.Loan.user.dto;
+package com.example.Loan.loan.dto;
 
-import com.example.Loan.authentication.model.Role;
-import com.example.Loan.user.model.User;
 import jakarta.validation.constraints.NotNull;
 import lombok.Data;
-import lombok.EqualsAndHashCode;
 
-import java.util.List;
-
+/**
+ * Inline customer fields used when creating a loan application on behalf of a customer
+ * (staff-initiated, POS, or legacy self-service flows).
+ */
 @Data
-public class UserRequest {
+public class CustomerInfo {
+
     @NotNull(message = "tên khách là bắt buộc")
     private String customerName;
 
@@ -21,9 +21,4 @@ public class UserRequest {
 
     @NotNull(message = "mã số quốc tịch là bắt buộc")
     private String nationalId;
-
-    @NotNull(message = "loại người dùng là bắt buộc")
-    private User.UserType type = User.UserType.CLIENT;
-
-    private List<Long> roles;
 }

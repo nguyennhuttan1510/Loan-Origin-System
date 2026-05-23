@@ -1,8 +1,5 @@
 package com.example.Loan.security;
 
-import com.example.Loan.user.model.User;
-import com.example.Loan.user.repository.UserRepository;
-import lombok.RequiredArgsConstructor;
 import org.springframework.core.convert.converter.Converter;
 import org.springframework.security.authentication.AbstractAuthenticationToken;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
@@ -14,23 +11,21 @@ import java.util.Collection;
 import java.util.Collections;
 import java.util.List;
 
+/**
+ * Converts a validated JWT into a Spring Security Authentication.
+ *
+ * The BFF no longer maintains a local user table — identity is fully delegated
+ * to the auth-service. Roles/authorities are read directly from the JWT claims.
+ * The principal is the JWT subject (UUID string from user-service).
+ */
 @Component
-@RequiredArgsConstructor
 public class BffJwtAuthenticationConverter implements Converter<Jwt, AbstractAuthenticationToken> {
-
-    private final UserRepository userRepository;
 
     @Override
     public AbstractAuthenticationToken convert(Jwt jwt) {
-        String username = jwt.getSubject();
-        User user = userRepository.findByUsername(username);
-        if (user != null) {
-            return new UsernamePasswordAuthenticationToken(user, null, user.getAuthorities());
-        }
-        // User not in loan_db — trust JWT claims directly (spec D2)
-        // Protected endpoints that cast getPrincipal() to User will still require loan_db sync
         Collection<SimpleGrantedAuthority> authorities = extractAuthorities(jwt);
-        return new UsernamePasswordAuthenticationToken(username, null, authorities);
+        // Principal is the subject string (user UUID from user-service)
+        return new UsernamePasswordAuthenticationToken(jwt.getSubject(), null, authorities);
     }
 
     private Collection<SimpleGrantedAuthority> extractAuthorities(Jwt jwt) {

@@ -1,6 +1,5 @@
 package com.example.Loan.loan.dto;
 
-import com.example.Loan.user.dto.UserRequest;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotNull;
 import lombok.Data;
@@ -33,7 +32,7 @@ public class StaffApplicationRequest {
 
     @Valid
     @NotNull(message = "Thông tin khách hàng là bắt buộc")
-    private UserRequest customer;
+    private CustomerInfo customer;
 
     private String notes;
 }
