@@ -7,14 +7,17 @@ import com.example.Loan.loan.dto.SelfApplicationRequest;
 import com.example.Loan.loan.dto.StaffApplicationRequest;
 import com.example.Loan.loan.dto.UpdateApplicationRequest;
 import com.example.Loan.loan.service.ApplicationService;
-import com.example.Loan.user.model.User;
 import com.example.Loan.utils.ApiResponse;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.Authentication;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.UUID;
 
 @RestController
 @RequestMapping("/loan-application")
@@ -27,11 +30,11 @@ public class LoanApplicationController {
     @PostMapping("/create/self")
     public ResponseEntity<ApiResponse<ApplicationResponse>> createSelfApplication(
             @Valid @RequestBody SelfApplicationRequest request,
-            Authentication authentication) {
+            @AuthenticationPrincipal Jwt jwt) {
         try {
-            User user = (User) authentication.getPrincipal();
+            UUID borrowerId = UUID.fromString(jwt.getClaimAsString("userId"));
             return ResponseEntity.ok(new ApiResponse<>(true, "create success", null,
-                    applicationService.createSelfApplication(request, user)));
+                    applicationService.createSelfApplication(request, borrowerId)));
         } catch (Exception e) {
             return ResponseEntity.badRequest().body(new ApiResponse<>(false, e.getMessage(), null, null));
         }
@@ -41,11 +44,11 @@ public class LoanApplicationController {
     @PostMapping("/create/staff")
     public ResponseEntity<ApiResponse<ApplicationResponse>> createStaffApplication(
             @Valid @RequestBody StaffApplicationRequest request,
-            Authentication authentication) {
+            @AuthenticationPrincipal Jwt jwt) {
         try {
-            User staff = (User) authentication.getPrincipal();
+            UUID staffId = UUID.fromString(jwt.getClaimAsString("userId"));
             return ResponseEntity.ok(new ApiResponse<>(true, "create success", null,
-                    applicationService.createStaffApplication(request, staff)));
+                    applicationService.createStaffApplication(request, staffId)));
         } catch (Exception e) {
             return ResponseEntity.badRequest().body(new ApiResponse<>(false, e.getMessage(), null, null));
         }
@@ -55,11 +58,11 @@ public class LoanApplicationController {
     @PostMapping("/create/pos")
     public ResponseEntity<ApiResponse<ApplicationResponse>> createPosApplication(
             @Valid @RequestBody PosApplicationRequest request,
-            Authentication authentication) {
+            @AuthenticationPrincipal Jwt jwt) {
         try {
-            User operator = (User) authentication.getPrincipal();
+            UUID operatorId = UUID.fromString(jwt.getClaimAsString("userId"));
             return ResponseEntity.ok(new ApiResponse<>(true, "create success", null,
-                    applicationService.createPosApplication(request, operator)));
+                    applicationService.createPosApplication(request, operatorId)));
         } catch (Exception e) {
             return ResponseEntity.badRequest().body(new ApiResponse<>(false, e.getMessage(), null, null));
         }

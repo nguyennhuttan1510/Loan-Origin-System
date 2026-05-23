@@ -1,7 +1,6 @@
 package com.example.Loan.loan.model;
 
 import com.example.Loan.product.models.LoanProduct;
-import com.example.Loan.user.model.User;
 import jakarta.persistence.*;
 import lombok.*;
 import org.hibernate.annotations.CreationTimestamp;
@@ -11,6 +10,7 @@ import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.UUID;
 
 /**
  * Entity đại diện cho đơn xin vay
@@ -46,9 +46,8 @@ public class Application {
     /**
      * Người vay
      */
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "borrower_id", nullable = false)
-    private User borrower;
+    @Column(name = "borrower_id", columnDefinition = "uuid")
+    private UUID borrowerId;
 
     /**
      * Sản phẩm vay
@@ -466,9 +465,8 @@ public class Application {
     /**
      * Người được gán xem xét
      */
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "assigned_to")
-    private User assignedTo;
+    @Column(name = "assigned_to", columnDefinition = "uuid")
+    private UUID assignedTo;
 
     /**
      * Ngày gán
@@ -484,9 +482,8 @@ public class Application {
     /**
      * Người phê duyệt/từ chối
      */
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "reviewed_by")
-    private User reviewedBy;
+    @Column(name = "reviewed_by", columnDefinition = "uuid")
+    private UUID reviewedBy;
 
     /**
      * Ngày phê duyệt/từ chối
@@ -542,9 +539,8 @@ public class Application {
     /**
      * Nhân viên tạo đơn thay cho khách (staff/POS channel)
      */
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "created_by")
-    private User createdBy;
+    @Column(name = "created_by", columnDefinition = "uuid")
+    private UUID createdBy;
 
     /**
      * Mã giới thiệu (referral code)

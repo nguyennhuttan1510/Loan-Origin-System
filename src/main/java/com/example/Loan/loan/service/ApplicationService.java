@@ -20,8 +20,9 @@ import com.example.Loan.loan.model.Application;
 import com.example.Loan.loan.repository.LoanApplicationRepository;
 import com.example.Loan.product.models.LoanProduct;
 import com.example.Loan.product.service.LoanProductService;
-import com.example.Loan.user.model.User;
-import com.example.Loan.user.service.UserService;
+import com.example.Loan.userservice.client.UserServiceClient;
+import com.example.Loan.userservice.dto.GetOrRegisterRequest;
+import com.example.Loan.userservice.dto.GetOrRegisterResponse;
 import com.example.Loan.utils.helper.DateTime;
 import lombok.RequiredArgsConstructor;
 import org.apache.kafka.common.errors.ResourceNotFoundException;
@@ -36,17 +37,17 @@ import java.util.UUID;
 public class ApplicationService {
 
     private final LoanApplicationRepository loanApplicationRepository;
-    private final UserService userService;
+    private final UserServiceClient userServiceClient;
     private final LoanProductService loanProductService;
     private final LoanApplicationMapper loanApplicationMapper;
     private final LoanEventPublisher loanEventPublisher;
     private final LoanApplicationStructMapper loanApplicationStructMapper;
 
-    public ApplicationResponse createSelfApplication(SelfApplicationRequest request, User borrower) {
+    public ApplicationResponse createSelfApplication(SelfApplicationRequest request, UUID borrowerId) {
         LoanProduct loanProduct = loanProductService.getProduct(request.getProductId());
         Application application = Application.builder()
                 .applicationNumber(UUID.randomUUID().toString())
-                .borrower(borrower)
+                .borrowerId(borrowerId)
                 .loanProduct(loanProduct)
                 .requestedAmount(request.getRequestAmount())
                 .requestedTenureMonths(request.getRequestedTenureMonths())
@@ -61,12 +62,18 @@ public class ApplicationService {
         return loanApplicationMapper.toDto(loanApplicationRepository.save(application));
     }
 
-    public ApplicationResponse createStaffApplication(StaffApplicationRequest request, User staff) {
-        User borrower = userService.getOrRegister(request.getCustomer());
+    public ApplicationResponse createStaffApplication(StaffApplicationRequest request, UUID staffId) {
+        GetOrRegisterResponse gorResult = userServiceClient.getOrRegister(GetOrRegisterRequest.builder()
+                .phoneNumber(request.getCustomer().getPhoneNumber())
+                .nationalId(request.getCustomer().getNationalId())
+                .fullName(request.getCustomer().getCustomerName())
+                .national(request.getCustomer().getNational())
+                .build());
+        UUID borrowerId = gorResult.getId();
         LoanProduct loanProduct = loanProductService.getProduct(request.getProductId());
         Application application = Application.builder()
                 .applicationNumber(UUID.randomUUID().toString())
-                .borrower(borrower)
+                .borrowerId(borrowerId)
                 .loanProduct(loanProduct)
                 .requestedAmount(request.getRequestAmount())
                 .requestedTenureMonths(request.getRequestedTenureMonths())
@@ -76,19 +83,25 @@ public class ApplicationService {
                 .status(Application.ApplicationStatus.DRAFT)
                 .age(DateTime.calculateAge(request.getDateOfBirth()))
                 .channel(Application.ApplicationChannel.STAFF)
-                .createdBy(staff)
+                .createdBy(staffId)
                 .internalNotes(request.getNotes())
                 .applicationSource("STAFF")
                 .build();
         return loanApplicationMapper.toDto(loanApplicationRepository.save(application));
     }
 
-    public ApplicationResponse createPosApplication(PosApplicationRequest request, User operator) {
-        User borrower = userService.getOrRegister(request.getCustomer());
+    public ApplicationResponse createPosApplication(PosApplicationRequest request, UUID operatorId) {
+        GetOrRegisterResponse gorResult = userServiceClient.getOrRegister(GetOrRegisterRequest.builder()
+                .phoneNumber(request.getCustomer().getPhoneNumber())
+                .nationalId(request.getCustomer().getNationalId())
+                .fullName(request.getCustomer().getCustomerName())
+                .national(request.getCustomer().getNational())
+                .build());
+        UUID borrowerId = gorResult.getId();
         LoanProduct loanProduct = loanProductService.getProduct(request.getProductId());
         Application application = Application.builder()
                 .applicationNumber(UUID.randomUUID().toString())
-                .borrower(borrower)
+                .borrowerId(borrowerId)
                 .loanProduct(loanProduct)
                 .requestedAmount(request.getRequestAmount())
                 .requestedTenureMonths(request.getRequestedTenureMonths())
@@ -98,20 +111,25 @@ public class ApplicationService {
                 .status(Application.ApplicationStatus.DRAFT)
                 .age(DateTime.calculateAge(request.getDateOfBirth()))
                 .channel(Application.ApplicationChannel.POS)
-                .createdBy(operator)
+                .createdBy(operatorId)
                 .applicationSource(request.getPosTerminalId())
                 .build();
         return loanApplicationMapper.toDto(loanApplicationRepository.save(application));
     }
 
     public ApplicationResponse createApplication(ApplicationRequest applicationRequest) {
-        // get user or create new user
-        User user = userService.getOrRegister(applicationRequest.getUser());
+        GetOrRegisterResponse gorResult = userServiceClient.getOrRegister(GetOrRegisterRequest.builder()
+                .phoneNumber(applicationRequest.getUser().getPhoneNumber())
+                .nationalId(applicationRequest.getUser().getNationalId())
+                .fullName(applicationRequest.getUser().getCustomerName())
+                .national(applicationRequest.getUser().getNational())
+                .build());
+        UUID borrowerId = gorResult.getId();
 
         LoanProduct loanProduct = loanProductService.getProduct(applicationRequest.getProductId());
         Application loanApplication = Application.builder()
                 .applicationNumber(UUID.randomUUID().toString())
-                .borrower(user)
+                .borrowerId(borrowerId)
                 .loanProduct(loanProduct)
                 .requestedAmount(applicationRequest.getRequestAmount())
                 .requestedTenureMonths(applicationRequest.getRequestedTenureMonths())
@@ -157,9 +175,6 @@ public class ApplicationService {
     }
 
     public ApplicationResponse sendApplicationDataToUnd(Long id) {
-        //validate application
-
-
         LoanForwardUnderCommand event = new LoanForwardUnderCommand(LoanEvent.generateEventId(), id, Instant.now());
         loanEventPublisher.publish(LoanTopics.APPLICATION_TO_UNDERWRITING, event);
         return loanApplicationMapper.toDto(id);
