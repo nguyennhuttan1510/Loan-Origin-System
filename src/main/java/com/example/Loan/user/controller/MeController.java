@@ -1,25 +1,26 @@
 package com.example.Loan.user.controller;
 
-import com.example.Loan.user.dto.UserResponse;
-import com.example.Loan.user.mapper.UserMapper;
-import com.example.Loan.user.model.User;
-import com.example.Loan.utils.ApiResponse;
-import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.util.HashMap;
+import java.util.Map;
+
 @RestController
-@RequestMapping("/api")
-@RequiredArgsConstructor
+@RequestMapping("/me")
 public class MeController {
 
-    private final UserMapper userMapper;
-
-    @GetMapping("/me")
-    public ResponseEntity<ApiResponse<UserResponse>> getMe(@AuthenticationPrincipal User user) {
-        return ResponseEntity.ok(new ApiResponse<>(true, "get me success", null, userMapper.toDto(user)));
+    @GetMapping
+    public ResponseEntity<Map<String, Object>> me(@AuthenticationPrincipal Jwt jwt) {
+        Map<String, Object> body = new HashMap<>();
+        body.put("userId",   jwt.getClaimAsString("userId"));
+        body.put("username", jwt.getSubject());
+        body.put("userType", jwt.getClaimAsString("userType"));
+        body.put("roles",    jwt.getClaimAsStringList("roles"));
+        return ResponseEntity.ok(body);
     }
 }
