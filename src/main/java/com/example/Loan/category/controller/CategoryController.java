@@ -51,7 +51,7 @@ public class CategoryController {
     @GetMapping("/options/{categoryId}")
     @PreAuthorize("permitAll")
     public ResponseEntity<ApiResponse<List<CategoryOptionDto>>> getCategoryOptions(
-            @PathVariable String categoryId) {
+            @PathVariable String categoryId) throws BadRequestException {
         return ResponseEntity.ok(new ApiResponse<>(
                 true, "get category options success", null,
                 categoryService.getOptions(categoryId)));

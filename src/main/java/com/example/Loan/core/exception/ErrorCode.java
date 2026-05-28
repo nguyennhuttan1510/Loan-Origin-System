@@ -23,7 +23,10 @@ public enum ErrorCode {
     USER_INACTIVE(2003, 401, "User inactive"),
 
     // Validation
-    INVALID_INPUT(3001, 400,"Invalid input");
+    INVALID_INPUT(3001, 400,"Invalid input"),
+
+    // Category
+    CATEGORY_NOT_FOUND(4001, 400, "Category not found");
 
     private final int code;
     private final int httpCode;

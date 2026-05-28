@@ -6,6 +6,7 @@ import com.example.Loan.category.dto.CategoryProduct;
 import com.example.Loan.category.repository.CategoryOptionRepository;
 import com.example.Loan.category.service.impl.ProductImpl;
 import com.example.Loan.core.exception.BadRequestException;
+import com.example.Loan.core.exception.ErrorCode;
 import com.example.Loan.product.dto.ProductResponse;
 import com.example.Loan.product.mapper.LoanProductMapper;
 import com.example.Loan.product.models.LoanProduct;
@@ -56,7 +57,10 @@ public class CategoryService {
         return Collections.emptyList();
     }
 
-    public List<CategoryOptionDto> getOptions(String categoryId) {
+    public List<CategoryOptionDto> getOptions(String categoryId) throws BadRequestException {
+        if (!categoryOptionRepository.existsByCategoryId(categoryId)) {
+            throw new BadRequestException(ErrorCode.CATEGORY_NOT_FOUND);
+        }
         return categoryOptionRepository.findByCategoryIdOrderByIdAsc(categoryId)
                 .stream()
                 .map(opt -> CategoryOptionDto.builder()
