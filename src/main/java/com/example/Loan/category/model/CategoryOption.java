@@ -2,9 +2,13 @@ package com.example.Loan.category.model;
 
 import jakarta.persistence.*;
 import lombok.*;
+import org.hibernate.annotations.CreationTimestamp;
+import org.hibernate.annotations.UpdateTimestamp;
+import java.time.LocalDateTime;
 
 @Entity
-@Table(name = "categories")
+@Table(name = "categories",
+       uniqueConstraints = @UniqueConstraint(columnNames = {"category_id", "code"}))
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
@@ -26,4 +30,11 @@ public class CategoryOption {
 
     @Column(length = 500)
     private String description;
+
+    @CreationTimestamp
+    @Column(updatable = false)
+    private LocalDateTime createdAt;
+
+    @UpdateTimestamp
+    private LocalDateTime updatedAt;
 }

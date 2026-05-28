@@ -3,10 +3,11 @@ package com.example.Loan.seeder.service;
 import com.example.Loan.seeder.model.LoanApplicationSeed;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.boot.json.JsonParseException;
 import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.stereotype.Service;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.core.JsonProcessingException;
+import tools.jackson.core.JacksonException;
+import tools.jackson.databind.ObjectMapper;
 
 import java.util.List;
 import java.util.Optional;
@@ -249,7 +250,7 @@ public class LoanApplicationSeederServiceImpl implements SeederService{
                         APP_KEY + app.getApplicationNumber(),
                         objectMapper.writeValueAsString(app)
                 );
-            } catch (JsonProcessingException e) {
+            } catch (JacksonException e) {
                 log.error("Failed to serialize seed case {}: {}", app.getApplicationNumber(), e.getMessage());
             }
         }
@@ -269,7 +270,7 @@ public class LoanApplicationSeederServiceImpl implements SeederService{
             if (json == null) continue;
             try {
                 result.add(objectMapper.readValue(json, LoanApplicationSeed.class));
-            } catch (JsonProcessingException e) {
+            } catch (JacksonException e) {
                 log.error("Failed to deserialize key {}: {}", key, e.getMessage());
             }
         }

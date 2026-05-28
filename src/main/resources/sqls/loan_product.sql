@@ -24,22 +24,21 @@ INSERT INTO loan_products (
              'Vay Tiêu Dùng Tín Chấp',
              'Sản phẩm vay tiêu dùng không cần tài sản đảm bảo, thủ tục đơn giản, giải ngân nhanh chóng trong 24h. Phù hợp cho nhu cầu chi tiêu cá nhân, mua sắm, du lịch.',
              'PERSONAL_LOAN',
-             5000000, 500000000, 1000000, -- 5 triệu - 500 triệu, bội số 1 triệu
-             18.00, 24.00, 20.00, -- Lãi suất 18-24%/năm, mặc định 20%
+             5000000, 500000000, 1000000,
+             18.00, 24.00, 20.00,
              'FIXED', 'REDUCING_BALANCE',
-             6, 60, 24, -- 6-60 tháng, mặc định 24 tháng
+             6, 60, 24,
              'MONTHLY',
-             2.00, 0, 0.05, 1.00, -- Phí xử lý 2%, phí chậm 0.05%/ngày, phí trả sớm 1%
-             500000, 0.5, -- Phí hồ sơ 500k, bảo hiểm 0.5%
-             0, 0, 0, -- Không cần tài sản, không cần bảo lãnh
-             10000000, 650, 22, 60, 6, -- Thu nhập >= 10 triệu, điểm tín dụng >= 650
-             1, 1, -- Xác minh thu nhập, cho phép trả sớm
+             2.00, 0, 0.05, 1.00,
+             500000, 0.5,
+             false, false, 0,
+             10000000, 650, 22, 60, 6,
+             true, true,
              '["IDENTITY_CARD","INCOME_PROOF","BANK_STATEMENT","EMPLOYMENT_CERTIFICATE"]',
              NULL,
              3, 100, 'ACTIVE',
              'Khách hàng phải có thu nhập ổn định từ 10 triệu/tháng. Lãi suất cố định trong suốt thời gian vay.',
-             NOW(), NOW()
-         );
+             NOW(), NOW()) ON CONFLICT (product_code) DO NOTHING;
 
 -- 2. VAY MUA NHÀ (Home Loan)
 INSERT INTO loan_products (
@@ -63,22 +62,22 @@ INSERT INTO loan_products (
              'Vay Mua Nhà Ở',
              'Gói vay ưu đãi dành cho khách hàng có nhu cầu mua nhà ở, căn hộ chung cư. Lãi suất thấp, thời gian vay lên đến 25 năm. Hỗ trợ vay tối đa 80% giá trị bất động sản.',
              'HOME_LOAN',
-             100000000, 5000000000, 10000000, -- 100 triệu - 5 tỷ, bội số 10 triệu
-             8.50, 12.00, 9.50, -- Lãi suất 8.5-12%/năm, mặc định 9.5%
-             'HYBRID', 'REDUCING_BALANCE', -- Lãi cố định 2 năm đầu, sau đó thả nổi
-             60, 300, 240, -- 5-25 năm, mặc định 20 năm
+             100000000, 5000000000, 10000000,
+             8.50, 12.00, 9.50,
+             'HYBRID', 'REDUCING_BALANCE',
+             60, 300, 240,
              'MONTHLY',
              1.00, 0, 0.03, 2.00,
              1000000, 0.3,
-             1, 0, 80.00, -- Cần tài sản thế chấp, LTV tối đa 80%
+             true, false, 80.00,
              15000000, 700, 21, 65, 12,
-             1, 1,
+             true, true,
              '["IDENTITY_CARD","HOUSEHOLD_REGISTRATION","INCOME_PROOF","BANK_STATEMENT","EMPLOYMENT_CERTIFICATE","TAX_RETURN","MARRIAGE_CERTIFICATE"]',
              '["REAL_ESTATE"]',
              2, 95, 'ACTIVE',
              'Lãi suất ưu đãi cố định 2 năm đầu, sau đó áp dụng lãi suất thả nổi. Tài sản mua phải thế chấp cho ngân hàng.',
              NOW(), NOW()
-         );
+         ) ON CONFLICT (product_code) DO NOTHING;
 
 -- 3. VAY MUA Ô TÔ (Car Loan)
 INSERT INTO loan_products (
@@ -102,22 +101,22 @@ INSERT INTO loan_products (
              'Vay Mua Xe Ô Tô',
              'Sản phẩm vay mua xe ô tô mới hoặc đã qua sử dụng. Thủ tục nhanh gọn, giải ngân trong 3 ngày. Hỗ trợ vay tối đa 80% giá trị xe.',
              'CAR_LOAN',
-             50000000, 2000000000, 5000000, -- 50 triệu - 2 tỷ
+             50000000, 2000000000, 5000000,
              10.00, 14.00, 11.50,
              'FIXED', 'REDUCING_BALANCE',
-             12, 84, 60, -- 1-7 năm, mặc định 5 năm
+             12, 84, 60,
              'MONTHLY',
              1.50, 0, 0.05, 1.50,
-             800000, 1.0, -- Phí bảo hiểm xe 1%
-             1, 0, 80.00, -- Xe thế chấp, LTV 80%
+             800000, 1.0,
+             true, false, 80.00,
              12000000, 650, 21, 65, 6,
-             1, 1,
+             true, true,
              '["IDENTITY_CARD","INCOME_PROOF","BANK_STATEMENT","EMPLOYMENT_CERTIFICATE","VEHICLE_REGISTRATION"]',
              '["VEHICLE"]',
              2, 90, 'ACTIVE',
              'Xe mua phải đăng ký thế chấp cho ngân hàng. Bắt buộc mua bảo hiểm vật chất và trách nhiệm dân sự.',
              NOW(), NOW()
-         );
+         ) ON CONFLICT (product_code) DO NOTHING;
 
 -- 4. VAY KINH DOANH SME (Business Loan)
 INSERT INTO loan_products (
@@ -144,19 +143,19 @@ INSERT INTO loan_products (
              50000000, 3000000000, 10000000,
              12.00, 18.00, 14.00,
              'FLOATING', 'REDUCING_BALANCE',
-             12, 120, 60, -- 1-10 năm
+             12, 120, 60,
              'MONTHLY',
              2.00, 0, 0.05, 1.00,
              1000000, 0,
-             1, 1, 1, -- Cần tài sản và người bảo lãnh
+             true, true, 1,
              20000000, 680, 25, 65, 12,
-             1, 1,
+             true, true,
              '["IDENTITY_CARD","BUSINESS_LICENSE","INCOME_PROOF","TAX_RETURN","BANK_STATEMENT","PROPERTY_DEED"]',
              '["REAL_ESTATE","MACHINERY","INVENTORY"]',
              3, 85, 'ACTIVE',
              'Dành cho doanh nghiệp đã hoạt động tối thiểu 1 năm. Yêu cầu báo cáo tài chính và kế hoạch kinh doanh.',
              NOW(), NOW()
-         );
+         ) ON CONFLICT (product_code) DO NOTHING;
 
 -- 5. VAY HỌC TẬP (Education Loan)
 INSERT INTO loan_products (
@@ -181,21 +180,21 @@ INSERT INTO loan_products (
              'Hỗ trợ tài chính cho học sinh, sinh viên theo học đại học, sau đại học trong nước và ngoài nước. Ân hạn nợ gốc trong thời gian học tập.',
              'EDUCATION_LOAN',
              20000000, 1000000000, 5000000,
-             8.00, 12.00, 9.00, -- Lãi suất ưu đãi
+             8.00, 12.00, 9.00,
              'FIXED', 'REDUCING_BALANCE',
-             24, 180, 96, -- 2-15 năm
+             24, 180, 96,
              'MONTHLY',
-             1.00, 0, 0.03, 0, -- Không phí trả sớm
+             1.00, 0, 0.03, 0,
              300000, 0,
-             0, 1, 2, -- Không cần tài sản nhưng cần 2 người bảo lãnh
-             8000000, 600, 18, 35, 0, -- Không yêu cầu employment
-             0, 1, -- Không cần xác minh thu nhập của sinh viên
+             false, true, 2,
+             8000000, 600, 18, 35, 0,
+             false, true,
              '["IDENTITY_CARD","ADMISSION_LETTER","TRANSCRIPT","GUARANTOR_INCOME_PROOF"]',
              NULL,
              1, 80, 'ACTIVE',
              'Ân hạn nợ gốc trong thời gian học. Sinh viên bắt đầu trả nợ sau khi tốt nghiệp 6 tháng.',
              NOW(), NOW()
-         );
+         ) ON CONFLICT (product_code) DO NOTHING;
 
 -- 6. VAY NGẮN HẠN - PAYDAY (Payday Loan)
 INSERT INTO loan_products (
@@ -219,22 +218,22 @@ INSERT INTO loan_products (
              'Vay Ngắn Hạn Nhanh',
              'Giải pháp tài chính nhanh chóng cho nhu cầu cấp bách. Giải ngân trong 1 giờ, hoàn toàn online. Phù hợp cho chi phí đột xuất, khẩn cấp.',
              'PAYDAY_LOAN',
-             1000000, 30000000, 500000, -- 1-30 triệu
-             36.00, 48.00, 42.00, -- Lãi suất cao hơn do rủi ro cao và thời gian ngắn
+             1000000, 30000000, 500000,
+             36.00, 48.00, 42.00,
              'FIXED', 'FLAT_RATE',
-             1, 6, 3, -- 1-6 tháng
+             1, 6, 3,
              'MONTHLY',
              3.00, 0, 0.10, 0,
              0, 0,
-             0, 0,
+             false, false,
              5000000, 600, 20, 55, 3,
-             1, 1,
+             true, true,
              '["IDENTITY_CARD","BANK_STATEMENT"]',
              NULL,
              1, 70, 'ACTIVE',
              'Duyệt tự động 100% online. Lãi suất cao hơn do không yêu cầu tài sản đảm bảo và thời gian vay ngắn.',
              NOW(), NOW()
-         );
+         ) ON CONFLICT (product_code) DO NOTHING;
 
 -- 7. VAY VÀNG (Gold Loan)
 INSERT INTO loan_products (
@@ -263,17 +262,17 @@ INSERT INTO loan_products (
              'FIXED', 'FLAT_RATE',
              1, 12, 6,
              'MONTHLY',
-             1.00, 0, 0.05, 0, -- Không phí trả sớm
+             1.00, 0, 0.05, 0,
              200000, 0.2,
-             1, 0, 85.00, -- LTV 85% giá trị vàng
-             0, 0, 18, 70, 0, -- Không yêu cầu thu nhập, credit score
-             0, 1,
+             true, false, 85.00,
+             0, 0, 18, 70, 0,
+             false, true,
              '["IDENTITY_CARD"]',
              '["GOLD"]',
              5, 75, 'ACTIVE',
              'Vàng phải từ 99.99% trở lên. Định giá theo giá vàng SJC tại thời điểm giao dịch.',
              NOW(), NOW()
-         );
+         ) ON CONFLICT (product_code) DO NOTHING;
 
 -- 8. VỐN LƯU ĐỘNG DOANH NGHIỆP (Working Capital)
 INSERT INTO loan_products (
@@ -304,15 +303,15 @@ INSERT INTO loan_products (
              'MONTHLY',
              1.50, 0, 0.05, 0,
              1000000, 0,
-             1, 0,
-             0, 680, 25, 70, 24, -- Doanh nghiệp hoạt động >= 2 năm
-             1, 1,
+             true, false,
+             0, 680, 25, 70, 24,
+             true, true,
              '["BUSINESS_LICENSE","TAX_RETURN","FINANCIAL_STATEMENTS","BANK_STATEMENT","ACCOUNTS_RECEIVABLE"]',
              '["ACCOUNTS_RECEIVABLE","INVENTORY","MACHINERY"]',
              2, 85, 'ACTIVE',
              'Dành cho doanh nghiệp có doanh thu ổn định. Có thể tái tục khoản vay khi đáo hạn.',
              NOW(), NOW()
-         );
+         ) ON CONFLICT (product_code) DO NOTHING;
 
 -- 9. VAY SỬA CHỮA NHÀ (Renovation Loan)
 INSERT INTO loan_products (
@@ -343,15 +342,15 @@ INSERT INTO loan_products (
              'MONTHLY',
              1.50, 0, 0.05, 1.00,
              500000, 0,
-             1, 0, 70.00, -- Thế chấp nhà đang sửa
+             true, false, 70.00,
              10000000, 650, 22, 65, 6,
-             1, 1,
+             true, true,
              '["IDENTITY_CARD","PROPERTY_DEED","INCOME_PROOF","RENOVATION_QUOTATION","BANK_STATEMENT"]',
              '["REAL_ESTATE"]',
              1, 70, 'ACTIVE',
              'Bất động sản sửa chữa phải có sổ đỏ hợp lệ. Giải ngân theo từng giai đoạn thi công.',
              NOW(), NOW()
-         );
+         ) ON CONFLICT (product_code) DO NOTHING;
 
 -- 10. VAY P2P - NGANG HÀNG (P2P Loan)
 INSERT INTO loan_products (
@@ -382,15 +381,15 @@ INSERT INTO loan_products (
              'MONTHLY',
              2.50, 0, 0.08, 0,
              0, 0.5,
-             0, 0,
+             false, false,
              8000000, 620, 20, 55, 6,
-             1, 1,
+             true, true,
              '["IDENTITY_CARD","INCOME_PROOF","BANK_STATEMENT"]',
              NULL,
              2, 75, 'ACTIVE',
              'Lãi suất do thị trường quyết định. Nền tảng thu phí dịch vụ từ cả người vay và người cho vay.',
              NOW(), NOW()
-         );
+         ) ON CONFLICT (product_code) DO NOTHING;
 
 -- =====================================================
 -- SUMMARY OF 10 LOAN PRODUCTS

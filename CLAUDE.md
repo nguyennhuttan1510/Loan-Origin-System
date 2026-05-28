@@ -9,7 +9,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 docker-compose up -d           # Start MySQL, Zookeeper, Kafka, Kafka UI
 
 # Development
-./mvnw spring-boot:run         # Run application (uses application-local.properties)
+./mvnw spring-boot:run         # Run application (uses application-dev.properties)
 ./mvnw clean package           # Build JAR
 ./mvnw test                    # Run tests
 ./mvnw test -Dtest=ClassName   # Run a single test class

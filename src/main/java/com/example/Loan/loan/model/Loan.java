@@ -1,7 +1,6 @@
 package com.example.Loan.loan.model;
 
 import com.example.Loan.product.models.LoanProduct;
-import com.example.Loan.user.model.User;
 import jakarta.persistence.*;
 import lombok.*;
 import org.hibernate.annotations.CreationTimestamp;
@@ -10,6 +9,7 @@ import org.hibernate.annotations.UpdateTimestamp;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.UUID;
 
 /**
  * Entity đại diện cho khoản vay chính thức
@@ -45,9 +45,8 @@ public class Loan {
     /**
      * Người vay
      */
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "borrower_id", nullable = false)
-    private User borrower;
+    @Column(name = "borrower_id", columnDefinition = "uuid")
+    private UUID borrower;
 
     /**
      * Sản phẩm vay
@@ -66,16 +65,14 @@ public class Loan {
     /**
      * Người phê duyệt khoản vay
      */
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "approved_by")
-    private User approvedBy;
+    @Column(name = "approved_by", columnDefinition = "uuid")
+    private UUID approvedBy;
 
     /**
      * Người giải ngân
      */
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "disbursed_by")
-    private User disbursedBy;
+    @Column(name = "disbursed_by", columnDefinition = "uuid")
+    private UUID disbursedBy;
 
     // ==================== THÔNG TIN SỐ TIỀN ====================
 
