@@ -1,7 +1,9 @@
 package com.example.Loan.category.service;
 
 import com.example.Loan.category.dto.CategoryItem;
+import com.example.Loan.category.dto.CategoryOptionDto;
 import com.example.Loan.category.dto.CategoryProduct;
+import com.example.Loan.category.repository.CategoryOptionRepository;
 import com.example.Loan.category.service.impl.ProductImpl;
 import com.example.Loan.core.exception.BadRequestException;
 import com.example.Loan.product.dto.ProductResponse;
@@ -20,6 +22,7 @@ public class CategoryService {
 
     private final LoanProductService loanProductService;
     private final LoanProductMapper loanProductMapper;
+    private final CategoryOptionRepository categoryOptionRepository;
 
     public List<ProductResponse> getAllLoanProduct() {
         return loanProductService.getProducts();
@@ -51,5 +54,16 @@ public class CategoryService {
      */
     public List<CategoryItem> getRoles() {
         return Collections.emptyList();
+    }
+
+    public List<CategoryOptionDto> getOptions(String categoryId) {
+        return categoryOptionRepository.findByCategoryIdOrderByIdAsc(categoryId)
+                .stream()
+                .map(opt -> CategoryOptionDto.builder()
+                        .title(opt.getTitle())
+                        .code(opt.getCode())
+                        .description(opt.getDescription())
+                        .build())
+                .toList();
     }
 }

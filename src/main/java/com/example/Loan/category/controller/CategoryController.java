@@ -1,6 +1,7 @@
 package com.example.Loan.category.controller;
 
 import com.example.Loan.category.dto.CategoryItem;
+import com.example.Loan.category.dto.CategoryOptionDto;
 import com.example.Loan.category.dto.CategoryProduct;
 import com.example.Loan.category.dto.CategoryProductItem;
 import com.example.Loan.category.mapper.CategoryMapper;
@@ -45,5 +46,14 @@ public class CategoryController {
     @PreAuthorize("permitAll")
     public ResponseEntity<ApiResponse<List<CategoryItem>>> getRoles() throws BadRequestException {
         return ResponseEntity.ok().body(new ApiResponse<>(true, "get roles success", null, categoryService.getRoles()));
+    }
+
+    @GetMapping("/options/{categoryId}")
+    @PreAuthorize("permitAll")
+    public ResponseEntity<ApiResponse<List<CategoryOptionDto>>> getCategoryOptions(
+            @PathVariable String categoryId) {
+        return ResponseEntity.ok(new ApiResponse<>(
+                true, "get category options success", null,
+                categoryService.getOptions(categoryId)));
     }
 }
