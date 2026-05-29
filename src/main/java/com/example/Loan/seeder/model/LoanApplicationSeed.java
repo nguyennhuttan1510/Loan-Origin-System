@@ -81,6 +81,7 @@ public class LoanApplicationSeed {
     private String principalRepaymentMethod;
     private String repaymentMethod;
     private String collateralType;
+    private String collateralValue;
     private String collateralAddress;
     private String collateralOwnerType;
     private String insurancePackage;
