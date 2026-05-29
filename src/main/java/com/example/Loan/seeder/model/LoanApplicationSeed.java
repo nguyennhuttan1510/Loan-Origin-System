@@ -37,6 +37,54 @@ public class LoanApplicationSeed {
     private String jobTitle;
     private int    employmentDurationMonths;
     private String contractType;            // nullable
+    // form fields — customerInfo
+    private String dateOfBirth;
+    private String nationalId;
+    private String nationalIdIssueDate;
+    private String nationalIdIssuePlace;
+    private String email;
+    private String phone;
+    private String bidvRelationship;
+    // form fields — customerIncome
+    private String employerAddress;
+    private String employerPhone;
+    private String businessIncome;
+    private String rentalIncome;
+    private String incomeSource;
+    private String livingExpenses;
+    private String realEstateAssets;
+    private String movableAssets;
+    private String depositAssets;
+    // form fields — customerRelationship
+    private String referenceName1;
+    private String referencePhone1;
+    private String referenceRelation1;
+    private String referenceAddress1;
+    private String existingCustomer;
+    private String accountNumber;
+    // form fields — customerLocation
+    private String permanentAddress;
+    private String addressLine1;
+    private String addressLine2;
+    private String city;
+    private String state;
+    private String postalCode;
+    private String country;
+    private String residenceType;
+    private String yearsAtAddress;
+    // form fields — loanInfo
+    private String loanType;
+    private String loanMethod;
+    private String repaymentSource;
+    private String principalRepaymentPeriod;
+    private String interestRepaymentPeriod;
+    private String principalRepaymentMethod;
+    private String repaymentMethod;
+    private String collateralType;
+    private String collateralAddress;
+    private String collateralOwnerType;
+    private String insurancePackage;
+    private String insurancePaymentMethod;
     // financials
     private long   monthlyIncome;
     private long   otherIncome;
