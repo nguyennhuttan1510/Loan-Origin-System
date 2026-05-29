@@ -85,7 +85,10 @@ public class CategoryDataInitializer implements ApplicationRunner {
                 opt("48 tháng", "48", null),
                 opt("60 tháng", "60", null),
                 opt("84 tháng", "84", null),
-                opt("120 tháng", "120", null)));
+                opt("96 tháng", "96", null),
+                opt("120 tháng", "120", null),
+                opt("180 tháng", "180", null),
+                opt("240 tháng", "240", null)));
 
         seed("repayment_period", List.of(
                 opt("Hàng tháng", "monthly", null),
