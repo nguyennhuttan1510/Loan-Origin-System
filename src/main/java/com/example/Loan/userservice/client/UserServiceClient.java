@@ -38,9 +38,9 @@ public class UserServiceClient {
             .body(new ParameterizedTypeReference<>() {});
     }
 
-    public Map<String, Object> updateUser(UUID id, Map<String, Object> payload) {
+    public Map<String, Object> updateUser(UUID userCode, Map<String, Object> payload) {
         return userServiceRestClient.put()
-            .uri("/internal/v1/users/{id}", id)
+            .uri("/internal/v1/users/{userCode}", userCode)
             .body(payload)
             .retrieve()
             .body(new ParameterizedTypeReference<>() {});
@@ -52,8 +52,8 @@ public class UserServiceClient {
         Object data = response.get("data");
         if (data instanceof Map<?, ?> map) {
             GetOrRegisterResponse r = new GetOrRegisterResponse();
-            Object id = map.get("id");
-            if (id != null) r.setId(UUID.fromString(id.toString()));
+            Object code = map.get("userCode");
+            if (code != null) r.setUserCode(UUID.fromString(code.toString()));
             r.setCreated(Boolean.TRUE.equals(map.get("created")));
             return r;
         }

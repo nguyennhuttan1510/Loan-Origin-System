@@ -5,6 +5,6 @@ import java.util.UUID;
 
 @Data @NoArgsConstructor @AllArgsConstructor
 public class GetOrRegisterResponse {
-    UUID id;
+    UUID userCode;
     boolean created;
 }
