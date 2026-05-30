@@ -5,6 +5,10 @@ import com.example.Loan.loan.dto.ApplicationResponse;
 import com.example.Loan.loan.dto.PosApplicationRequest;
 import com.example.Loan.loan.dto.SelfApplicationRequest;
 import com.example.Loan.loan.dto.StaffApplicationRequest;
+import com.example.Loan.loan.dto.UnderwritingApproveRequest;
+import com.example.Loan.loan.dto.UnderwritingDetailResponse;
+import com.example.Loan.loan.dto.UnderwritingListItemResponse;
+import com.example.Loan.loan.dto.UnderwritingRejectRequest;
 import com.example.Loan.loan.dto.UpdateApplication;
 import com.example.Loan.loan.dto.UpdateApplicationRequest;
 import com.example.Loan.kafka.event.LoanEvent;
@@ -12,10 +16,12 @@ import com.example.Loan.kafka.event.application.LoanForwardUnderCommand;
 import com.example.Loan.kafka.event.application.LoanSubmittedEvent;
 import com.example.Loan.kafka.event.application.LoanUploadedDocumentCommand;
 import com.example.Loan.kafka.event.decision.LoanApprovedEvent;
+import com.example.Loan.kafka.event.decision.LoanRejectedEvent;
 import com.example.Loan.kafka.producer.LoanEventPublisher;
 import com.example.Loan.kafka.topics.LoanTopics;
 import com.example.Loan.loan.mapper.LoanApplicationMapper;
 import com.example.Loan.loan.mapper.LoanApplicationStructMapper;
+import com.example.Loan.loan.mapper.UnderwritingMapper;
 import com.example.Loan.loan.model.Application;
 import com.example.Loan.loan.repository.LoanApplicationRepository;
 import com.example.Loan.product.models.LoanProduct;
@@ -26,10 +32,14 @@ import com.example.Loan.userservice.dto.GetOrRegisterResponse;
 import com.example.Loan.utils.helper.DateTime;
 import lombok.RequiredArgsConstructor;
 import org.apache.kafka.common.errors.ResourceNotFoundException;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.Instant;
+import java.time.LocalDateTime;
+import java.util.List;
 import java.util.UUID;
 
 @Service
@@ -42,6 +52,14 @@ public class ApplicationService {
     private final LoanApplicationMapper loanApplicationMapper;
     private final LoanEventPublisher loanEventPublisher;
     private final LoanApplicationStructMapper loanApplicationStructMapper;
+    private final UnderwritingMapper underwritingMapper;
+
+    private static final List<Application.ApplicationStatus> UNDERWRITING_STATUSES = List.of(
+            Application.ApplicationStatus.UNDER_REVIEW,
+            Application.ApplicationStatus.RISK_ASSESSMENT,
+            Application.ApplicationStatus.CREDIT_CHECK,
+            Application.ApplicationStatus.CONDITIONALLY_APPROVED
+    );
 
     public ApplicationResponse createSelfApplication(SelfApplicationRequest request, UUID borrowerId) {
         LoanProduct loanProduct = loanProductService.getProduct(request.getProductId());
@@ -69,7 +87,7 @@ public class ApplicationService {
                 .fullName(request.getCustomer().getCustomerName())
                 .national(request.getCustomer().getNational())
                 .build());
-        UUID borrowerId = gorResult.getId();
+        UUID borrowerId = gorResult.getUserCode();
         LoanProduct loanProduct = loanProductService.getProduct(request.getProductId());
         Application application = Application.builder()
                 .applicationNumber(UUID.randomUUID().toString())
@@ -97,7 +115,7 @@ public class ApplicationService {
                 .fullName(request.getCustomer().getCustomerName())
                 .national(request.getCustomer().getNational())
                 .build());
-        UUID borrowerId = gorResult.getId();
+        UUID borrowerId = gorResult.getUserCode();
         LoanProduct loanProduct = loanProductService.getProduct(request.getProductId());
         Application application = Application.builder()
                 .applicationNumber(UUID.randomUUID().toString())
@@ -124,7 +142,7 @@ public class ApplicationService {
                 .fullName(applicationRequest.getUser().getCustomerName())
                 .national(applicationRequest.getUser().getNational())
                 .build());
-        UUID borrowerId = gorResult.getId();
+        UUID borrowerId = gorResult.getUserCode();
 
         LoanProduct loanProduct = loanProductService.getProduct(applicationRequest.getProductId());
         Application loanApplication = Application.builder()
@@ -265,5 +283,58 @@ public class ApplicationService {
 
     public Application getApplication(Long id) {
         return loanApplicationRepository.findById(id).orElseThrow();
+    }
+
+    // ── Underwriting Dashboard ────────────────────────────────────────────────
+
+    public Page<UnderwritingListItemResponse> listUnderwritingQueue(Pageable pageable,
+                                                                     Application.ApplicationStatus statusFilter) {
+        Page<Application> page = (statusFilter != null && UNDERWRITING_STATUSES.contains(statusFilter))
+                ? loanApplicationRepository.findByStatusIn(List.of(statusFilter), pageable)
+                : loanApplicationRepository.findByStatusIn(UNDERWRITING_STATUSES, pageable);
+        return page.map(underwritingMapper::toListItem);
+    }
+
+    public UnderwritingDetailResponse getUnderwritingDetail(Long id) {
+        Application app = loanApplicationRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Application not found: " + id));
+        return underwritingMapper.toDetail(app);
+    }
+
+    @Transactional
+    public UnderwritingDetailResponse approveUnderwriting(Long id, UnderwritingApproveRequest request, UUID reviewerId) {
+        Application app = loanApplicationRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Application not found: " + id));
+        if (!UNDERWRITING_STATUSES.contains(app.getStatus())) {
+            throw new IllegalStateException("Application status '" + app.getStatus() + "' is not eligible for manual approval");
+        }
+        app.setReviewedBy(reviewerId);
+        app.setReviewedAt(LocalDateTime.now());
+        app.setReviewerNotes(request.getReviewerNotes());
+        loanApplicationRepository.save(app);
+
+        LoanApprovedEvent event = new LoanApprovedEvent(LoanEvent.generateEventId(), id, Instant.now());
+        loanEventPublisher.publish(LoanTopics.DECISION_APPROVED, event);
+        return underwritingMapper.toDetail(app);
+    }
+
+    @Transactional
+    public UnderwritingDetailResponse rejectUnderwriting(Long id, UnderwritingRejectRequest request, UUID reviewerId) {
+        Application app = loanApplicationRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Application not found: " + id));
+        if (!UNDERWRITING_STATUSES.contains(app.getStatus())) {
+            throw new IllegalStateException("Application status '" + app.getStatus() + "' is not eligible for manual rejection");
+        }
+        app.setReviewedBy(reviewerId);
+        app.setReviewedAt(LocalDateTime.now());
+        app.setRejectionReason(request.getRejectionReason());
+        app.setReviewerNotes(request.getReviewerNotes());
+        // Set status directly to REJECTED (bypass state machine for manual reject from any eligible state)
+        app.setStatus(Application.ApplicationStatus.REJECTED);
+        loanApplicationRepository.save(app);
+
+        LoanRejectedEvent event = new LoanRejectedEvent(LoanEvent.generateEventId(), id, Instant.now());
+        loanEventPublisher.publish(LoanTopics.DECISION_REJECTED, event);
+        return underwritingMapper.toDetail(app);
     }
 }
