@@ -28,6 +28,7 @@ import com.example.Loan.loan.repository.LoanApplicationRepository;
 import com.example.Loan.product.models.LoanProduct;
 import com.example.Loan.product.service.LoanProductService;
 import com.example.Loan.userservice.client.UserServiceClient;
+import com.example.Loan.userservice.dto.BorrowerInfoResponse;
 import com.example.Loan.userservice.dto.GetOrRegisterRequest;
 import com.example.Loan.userservice.dto.GetOrRegisterResponse;
 import com.example.Loan.utils.helper.DateTime;
@@ -173,42 +174,83 @@ public class ApplicationService {
         Application app = loanApplicationRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Application not found: " + id));
 
-        String loanProductCode = app.getLoanProduct() != null
-                ? app.getLoanProduct().getProductCode() : null;
+        String loanProductCode = app.getLoanProduct() != null ? app.getLoanProduct().getProductCode() : null;
+        Long   loanProductId   = app.getLoanProduct() != null ? app.getLoanProduct().getId() : null;
+        String loanProductName = app.getLoanProduct() != null ? app.getLoanProduct().getProductName() : null;
+
+        BorrowerInfoResponse borrower = null;
+        if (app.getBorrowerId() != null) {
+            borrower = userServiceClient.getByCode(app.getBorrowerId());
+        }
 
         return ApplicationFormDataResponse.builder()
+                // identity
+                .id(app.getId())
                 .applicationNumber(app.getApplicationNumber())
+                .borrowerId(app.getBorrowerId() != null ? app.getBorrowerId().toString() : null)
+                .borrower(borrower)
                 .borrowerName("")
+                // personal info
                 .age(app.getAge())
                 .gender(app.getGender())
                 .maritalStatus(app.getMaritalStatus() != null ? app.getMaritalStatus().name() : null)
+                .numberOfDependents(app.getNumberOfDependents())
+                .educationLevel(app.getEducationLevel() != null ? app.getEducationLevel().name() : null)
+                // loan request
+                .loanProductId(loanProductId)
                 .loanProductCode(loanProductCode)
+                .loanProductName(loanProductName)
                 .requestedAmount(app.getRequestedAmount() != null ? app.getRequestedAmount().longValue() : null)
                 .requestedTenureMonths(app.getRequestedTenureMonths())
                 .purpose(app.getPurpose())
+                .purposeDetails(app.getPurposeDetails())
                 .channel(app.getChannel() != null ? app.getChannel().name() : null)
+                // employment
                 .employmentType(app.getEmploymentType() != null ? app.getEmploymentType().name() : null)
                 .employerName(app.getEmployerName())
                 .industry(app.getIndustry())
                 .jobTitle(app.getJobTitle())
                 .employmentDurationMonths(app.getEmploymentDurationMonths())
+                .employmentStartDate(app.getEmploymentStartDate() != null ? app.getEmploymentStartDate().toString() : null)
                 .contractType(app.getContractType() != null ? app.getContractType().name() : null)
                 .employerAddress(app.getEmployerAddress())
+                // income
                 .incomeSource(app.getOtherIncomeSource())
-                .livingExpenses(app.getMonthlyExpenses() != null
-                        ? String.valueOf(app.getMonthlyExpenses().longValue()) : null)
+                .monthlyExpenses(app.getMonthlyExpenses() != null ? app.getMonthlyExpenses().longValue() : null)
+                .livingExpenses(app.getMonthlyExpenses() != null ? String.valueOf(app.getMonthlyExpenses().longValue()) : null)
+                .expensesBreakdown(app.getExpensesBreakdown())
+                .existingDebts(app.getExistingDebts() != null ? app.getExistingDebts().longValue() : null)
+                .debtsDetails(app.getDebtsDetails())
+                // location
                 .permanentAddress(app.getPermanentAddress())
                 .addressLine1(app.getCurrentAddress())
                 .residenceType(app.getResidenceType() != null ? app.getResidenceType().name() : null)
+                .residenceDurationMonths(app.getResidenceDurationMonths())
                 .yearsAtAddress(app.getResidenceDurationMonths() != null
                         ? String.valueOf(app.getResidenceDurationMonths() / 12) : null)
+                // emergency contact
+                .emergencyContactPhone(app.getEmergencyContactPhone())
+                .emergencyContactName(app.getEmergencyContactName())
+                .emergencyContactRelationship(app.getEmergencyContactRelationship())
+                // assets
+                .totalAssets(app.getTotalAssets() != null ? app.getTotalAssets().longValue() : null)
+                .assetsDetails(app.getAssetsDetails())
+                .hasCollateral(app.getHasCollateral())
+                .collateralDescription(app.getCollateralDescription())
+                .estimatedCollateralValue(app.getEstimatedCollateralValue() != null
+                        ? app.getEstimatedCollateralValue().longValue() : 0L)
+                .hasGuarantor(app.getHasGuarantor())
+                .numberOfGuarantors(app.getNumberOfGuarantors())
+                // financials
                 .monthlyIncome(app.getMonthlyIncome() != null ? app.getMonthlyIncome().longValue() : 0L)
                 .otherIncome(app.getOtherIncome() != null ? app.getOtherIncome().longValue() : 0L)
                 .totalMonthlyIncome(app.getTotalMonthlyIncome() != null ? app.getTotalMonthlyIncome().longValue() : 0L)
                 .monthlyDebtPayments(app.getMonthlyDebtPayments() != null ? app.getMonthlyDebtPayments().longValue() : 0L)
                 .dtiRatio(app.getDtiRatio() != null ? app.getDtiRatio().doubleValue() : 0.0)
+                // CIC
                 .cicScore(app.getCicScore() != null ? app.getCicScore() : 0)
                 .creditHistoryYears(app.getCreditHistoryYears() != null ? app.getCreditHistoryYears() : 0)
+                .totalLoansCount(app.getTotalLoansCount())
                 .closedLoansCount(app.getClosedLoansCount())
                 .activeLoansCount(app.getActiveLoansCount())
                 .latePaymentCount(app.getLatePaymentCount())
@@ -221,23 +263,55 @@ public class ApplicationService {
                 .creditUtilizationRatio(app.getCreditUtilizationRatio() != null
                         ? app.getCreditUtilizationRatio().doubleValue() : 0.0)
                 .inquiriesLast6Months(app.getInquiriesLast6Months())
-                .hasCollateral(app.getHasCollateral())
-                .collateralDescription(app.getCollateralDescription())
-                .estimatedCollateralValue(app.getEstimatedCollateralValue() != null
-                        ? app.getEstimatedCollateralValue().longValue() : 0L)
-                .hasGuarantor(app.getHasGuarantor())
-                .numberOfGuarantors(app.getNumberOfGuarantors())
+                // repayment
                 .repaymentMethod(app.getRequestedRepaymentFrequency() != null
                         ? app.getRequestedRepaymentFrequency().name() : null)
+                // auto score
+                .autoScoreCredit(app.getAutoScoreCredit() != null ? app.getAutoScoreCredit().doubleValue() : null)
+                .autoScoreIncome(app.getAutoScoreIncome() != null ? app.getAutoScoreIncome().doubleValue() : null)
+                .autoScoreEmployment(app.getAutoScoreEmployment() != null ? app.getAutoScoreEmployment().doubleValue() : null)
+                .autoScoreCreditHistory(app.getAutoScoreCreditHistory() != null ? app.getAutoScoreCreditHistory().doubleValue() : null)
+                .autoScoreCollateral(app.getAutoScoreCollateral() != null ? app.getAutoScoreCollateral().doubleValue() : null)
                 .autoScoreTotal(app.getAutoScoreTotal() != null ? app.getAutoScoreTotal() : 0)
                 .autoScoreGrade(app.getAutoScoreGrade())
+                // risk score
+                .riskScorePd(app.getRiskScorePd() != null ? app.getRiskScorePd().doubleValue() : null)
+                .riskScoreLgd(app.getRiskScoreLgd() != null ? app.getRiskScoreLgd().doubleValue() : null)
+                .riskScoreEad(app.getRiskScoreEad() != null ? app.getRiskScoreEad().doubleValue() : null)
                 .riskScoreTotal(app.getRiskScoreTotal() != null ? app.getRiskScoreTotal() : 0)
                 .riskRating(app.getRiskRating() != null ? app.getRiskRating().name() : null)
+                .expectedCreditLoss(app.getExpectedCreditLoss() != null ? app.getExpectedCreditLoss().longValue() : null)
+                .probabilityOfDefaultPct(app.getProbabilityOfDefaultPct() != null ? app.getProbabilityOfDefaultPct().doubleValue() : null)
+                // recommendations
+                .recommendedAmount(app.getRecommendedAmount() != null ? app.getRecommendedAmount().longValue() : null)
+                .recommendedInterestRate(app.getRecommendedInterestRate() != null ? app.getRecommendedInterestRate().doubleValue() : null)
+                .recommendedTenureMonths(app.getRecommendedTenureMonths())
+                .recommendedEmi(app.getRecommendedEmi() != null ? app.getRecommendedEmi().longValue() : null)
+                .totalInterest(app.getTotalInterest() != null ? app.getTotalInterest().longValue() : null)
+                .totalRepaymentAmount(app.getTotalRepaymentAmount() != null ? app.getTotalRepaymentAmount().longValue() : null)
+                .projectedDtiRatio(app.getProjectedDtiRatio() != null ? app.getProjectedDtiRatio().doubleValue() : null)
+                // decision
                 .status(app.getStatus().name())
                 .underwritingDecision(app.getUnderwritingDecision() != null ? app.getUnderwritingDecision().name() : null)
                 .decisionReason(app.getDecisionReason())
+                .conditionsRequired(app.getConditionsRequired())
+                .rejectionReason(app.getRejectionReason())
+                // review
+                .assignedTo(app.getAssignedTo() != null ? app.getAssignedTo().toString() : null)
+                .assignedAt(app.getAssignedAt() != null ? app.getAssignedAt().toString() : null)
+                .reviewedBy(app.getReviewedBy() != null ? app.getReviewedBy().toString() : null)
+                .reviewerNotes(app.getReviewerNotes())
+                .internalNotes(app.getInternalNotes())
+                // tracking
+                .createdBy(app.getCreatedBy() != null ? app.getCreatedBy().toString() : null)
+                .applicationSource(app.getApplicationSource())
+                .referralCode(app.getReferralCode())
+                // timestamps
                 .submittedAt(app.getSubmittedAt() != null ? app.getSubmittedAt().toString() : null)
                 .reviewedAt(app.getReviewedAt() != null ? app.getReviewedAt().toString() : null)
+                .expiresAt(app.getExpiresAt() != null ? app.getExpiresAt().toString() : null)
+                .createdAt(app.getCreatedAt() != null ? app.getCreatedAt().toString() : null)
+                .updatedAt(app.getUpdatedAt() != null ? app.getUpdatedAt().toString() : null)
                 .build();
     }
 
