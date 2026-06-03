@@ -215,7 +215,7 @@ public class ApplicationService {
                 .maxDaysLate(app.getMaxDaysLate())
                 .hasDefaultHistory(app.getHasDefaultHistory())
                 .onTimePaymentPercentage(app.getOnTimePaymentPercentage() != null
-                        ? app.getOnTimePaymentPercentage().doubleValue() : 100.0)
+                        ? app.getOnTimePaymentPercentage().doubleValue() : null)
                 .totalCreditLimit(app.getTotalCreditLimit() != null ? app.getTotalCreditLimit().longValue() : 0L)
                 .totalDebtOutstanding(app.getTotalDebtOutstanding() != null ? app.getTotalDebtOutstanding().longValue() : 0L)
                 .creditUtilizationRatio(app.getCreditUtilizationRatio() != null
@@ -230,12 +230,12 @@ public class ApplicationService {
                 .repaymentMethod(app.getRequestedRepaymentFrequency() != null
                         ? app.getRequestedRepaymentFrequency().name() : null)
                 .autoScoreTotal(app.getAutoScoreTotal() != null ? app.getAutoScoreTotal() : 0)
-                .autoScoreGrade(app.getAutoScoreGrade() != null ? app.getAutoScoreGrade() : "")
+                .autoScoreGrade(app.getAutoScoreGrade())
                 .riskScoreTotal(app.getRiskScoreTotal() != null ? app.getRiskScoreTotal() : 0)
-                .riskRating(app.getRiskRating() != null ? app.getRiskRating().name() : "")
+                .riskRating(app.getRiskRating() != null ? app.getRiskRating().name() : null)
                 .status(app.getStatus().name())
-                .underwritingDecision(app.getUnderwritingDecision() != null ? app.getUnderwritingDecision().name() : "")
-                .decisionReason(app.getDecisionReason() != null ? app.getDecisionReason() : "")
+                .underwritingDecision(app.getUnderwritingDecision() != null ? app.getUnderwritingDecision().name() : null)
+                .decisionReason(app.getDecisionReason())
                 .submittedAt(app.getSubmittedAt() != null ? app.getSubmittedAt().toString() : null)
                 .reviewedAt(app.getReviewedAt() != null ? app.getReviewedAt().toString() : null)
                 .build();
