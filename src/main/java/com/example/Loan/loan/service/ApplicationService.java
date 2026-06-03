@@ -1,5 +1,6 @@
 package com.example.Loan.loan.service;
 
+import com.example.Loan.loan.dto.ApplicationFormDataResponse;
 import com.example.Loan.loan.dto.ApplicationRequest;
 import com.example.Loan.loan.dto.ApplicationResponse;
 import com.example.Loan.loan.dto.PosApplicationRequest;
@@ -167,6 +168,78 @@ public class ApplicationService {
         return loanApplicationMapper.toDto(application);
     }
 
+    @Transactional(readOnly = true)
+    public ApplicationFormDataResponse getApplicationFormData(Long id) {
+        Application app = loanApplicationRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Application not found: " + id));
+
+        String loanProductCode = app.getLoanProduct() != null
+                ? app.getLoanProduct().getProductCode() : null;
+
+        return ApplicationFormDataResponse.builder()
+                .applicationNumber(app.getApplicationNumber())
+                .borrowerName("")
+                .age(app.getAge())
+                .gender(app.getGender())
+                .maritalStatus(app.getMaritalStatus() != null ? app.getMaritalStatus().name() : null)
+                .loanProductCode(loanProductCode)
+                .requestedAmount(app.getRequestedAmount() != null ? app.getRequestedAmount().longValue() : null)
+                .requestedTenureMonths(app.getRequestedTenureMonths())
+                .purpose(app.getPurpose())
+                .channel(app.getChannel() != null ? app.getChannel().name() : null)
+                .employmentType(app.getEmploymentType() != null ? app.getEmploymentType().name() : null)
+                .employerName(app.getEmployerName())
+                .industry(app.getIndustry())
+                .jobTitle(app.getJobTitle())
+                .employmentDurationMonths(app.getEmploymentDurationMonths())
+                .contractType(app.getContractType() != null ? app.getContractType().name() : null)
+                .employerAddress(app.getEmployerAddress())
+                .incomeSource(app.getOtherIncomeSource())
+                .livingExpenses(app.getMonthlyExpenses() != null
+                        ? String.valueOf(app.getMonthlyExpenses().longValue()) : null)
+                .permanentAddress(app.getPermanentAddress())
+                .addressLine1(app.getCurrentAddress())
+                .residenceType(app.getResidenceType() != null ? app.getResidenceType().name() : null)
+                .yearsAtAddress(app.getResidenceDurationMonths() != null
+                        ? String.valueOf(app.getResidenceDurationMonths() / 12) : null)
+                .monthlyIncome(app.getMonthlyIncome() != null ? app.getMonthlyIncome().longValue() : 0L)
+                .otherIncome(app.getOtherIncome() != null ? app.getOtherIncome().longValue() : 0L)
+                .totalMonthlyIncome(app.getTotalMonthlyIncome() != null ? app.getTotalMonthlyIncome().longValue() : 0L)
+                .monthlyDebtPayments(app.getMonthlyDebtPayments() != null ? app.getMonthlyDebtPayments().longValue() : 0L)
+                .dtiRatio(app.getDtiRatio() != null ? app.getDtiRatio().doubleValue() : 0.0)
+                .cicScore(app.getCicScore() != null ? app.getCicScore() : 0)
+                .creditHistoryYears(app.getCreditHistoryYears() != null ? app.getCreditHistoryYears() : 0)
+                .closedLoansCount(app.getClosedLoansCount())
+                .activeLoansCount(app.getActiveLoansCount())
+                .latePaymentCount(app.getLatePaymentCount())
+                .maxDaysLate(app.getMaxDaysLate())
+                .hasDefaultHistory(app.getHasDefaultHistory())
+                .onTimePaymentPercentage(app.getOnTimePaymentPercentage() != null
+                        ? app.getOnTimePaymentPercentage().doubleValue() : 100.0)
+                .totalCreditLimit(app.getTotalCreditLimit() != null ? app.getTotalCreditLimit().longValue() : 0L)
+                .totalDebtOutstanding(app.getTotalDebtOutstanding() != null ? app.getTotalDebtOutstanding().longValue() : 0L)
+                .creditUtilizationRatio(app.getCreditUtilizationRatio() != null
+                        ? app.getCreditUtilizationRatio().doubleValue() : 0.0)
+                .inquiriesLast6Months(app.getInquiriesLast6Months())
+                .hasCollateral(app.getHasCollateral())
+                .collateralDescription(app.getCollateralDescription())
+                .estimatedCollateralValue(app.getEstimatedCollateralValue() != null
+                        ? app.getEstimatedCollateralValue().longValue() : 0L)
+                .hasGuarantor(app.getHasGuarantor())
+                .numberOfGuarantors(app.getNumberOfGuarantors())
+                .repaymentMethod(app.getRequestedRepaymentFrequency() != null
+                        ? app.getRequestedRepaymentFrequency().name() : null)
+                .autoScoreTotal(app.getAutoScoreTotal() != null ? app.getAutoScoreTotal() : 0)
+                .autoScoreGrade(app.getAutoScoreGrade() != null ? app.getAutoScoreGrade() : "")
+                .riskScoreTotal(app.getRiskScoreTotal() != null ? app.getRiskScoreTotal() : 0)
+                .riskRating(app.getRiskRating() != null ? app.getRiskRating().name() : "")
+                .status(app.getStatus().name())
+                .underwritingDecision(app.getUnderwritingDecision() != null ? app.getUnderwritingDecision().name() : "")
+                .decisionReason(app.getDecisionReason() != null ? app.getDecisionReason() : "")
+                .submittedAt(app.getSubmittedAt() != null ? app.getSubmittedAt().toString() : null)
+                .reviewedAt(app.getReviewedAt() != null ? app.getReviewedAt().toString() : null)
+                .build();
+    }
 
     public ApplicationResponse submitApplication(Long loanApplicationID) {
         Application loanApplication = loanApplicationRepository.findById(loanApplicationID).orElseThrow(() ->
