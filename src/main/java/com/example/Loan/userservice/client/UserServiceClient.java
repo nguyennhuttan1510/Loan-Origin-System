@@ -1,5 +1,6 @@
 package com.example.Loan.userservice.client;
 
+import com.example.Loan.userservice.dto.BorrowerInfoResponse;
 import com.example.Loan.userservice.dto.GetOrRegisterRequest;
 import com.example.Loan.userservice.dto.GetOrRegisterResponse;
 import lombok.RequiredArgsConstructor;
@@ -44,6 +45,38 @@ public class UserServiceClient {
             .body(payload)
             .retrieve()
             .body(new ParameterizedTypeReference<>() {});
+    }
+
+    public BorrowerInfoResponse getByCode(UUID userCode) {
+        if (userCode == null) return null;
+        try {
+            Map<String, Object> response = userServiceRestClient.get()
+                .uri("/internal/v1/users/{userCode}", userCode)
+                .retrieve()
+                .body(new ParameterizedTypeReference<>() {});
+            return extractBorrowerInfo(response);
+        } catch (Exception e) {
+            log.warn("Failed to fetch user {} from user-service: {}", userCode, e.getMessage());
+            return null;
+        }
+    }
+
+    @SuppressWarnings("unchecked")
+    private BorrowerInfoResponse extractBorrowerInfo(Map<String, Object> response) {
+        if (response == null) return null;
+        Object data = response.get("data");
+        if (!(data instanceof Map<?, ?> map)) return null;
+        return BorrowerInfoResponse.builder()
+            .userCode(map.get("userCode") != null ? map.get("userCode").toString() : null)
+            .username(map.get("username") != null ? map.get("username").toString() : null)
+            .email(map.get("email") != null ? map.get("email").toString() : null)
+            .fullName(map.get("fullName") != null ? map.get("fullName").toString() : null)
+            .phoneNumber(map.get("phoneNumber") != null ? map.get("phoneNumber").toString() : null)
+            .nationalId(map.get("nationalId") != null ? map.get("nationalId").toString() : null)
+            .national(map.get("national") != null ? map.get("national").toString() : null)
+            .userType(map.get("userType") != null ? map.get("userType").toString() : null)
+            .active(Boolean.TRUE.equals(map.get("active")))
+            .build();
     }
 
     @SuppressWarnings("unchecked")
