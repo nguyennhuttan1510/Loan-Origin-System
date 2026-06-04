@@ -245,8 +245,9 @@ public class Application {
     @Column(name = "age", nullable = false)
     private Integer age;
 
+    @Enumerated(EnumType.STRING)
     @Column(name = "gender", length = 10)
-    private String gender;
+    private Gender gender;
 
     /**
      * Tình trạng hôn nhân
@@ -634,6 +635,22 @@ public class Application {
     }
 
     /**
+     * Giới tính
+     */
+    @Getter
+    public enum Gender {
+        MALE("Nam"),
+        FEMALE("Nữ");
+
+        private final String vietnameseName;
+
+        Gender(String vietnameseName) {
+            this.vietnameseName = vietnameseName;
+        }
+
+    }
+
+    /**
      * Tình trạng hôn nhân
      */
     @Getter
@@ -725,6 +742,57 @@ public class Application {
         CUSTOMER_SELF,
         STAFF,
         POS
+    }
+
+    public enum BidvRelationship {
+        EXISTING,
+        NEW
+    }
+
+    public enum LoanMethod {
+        INSTALLMENT,
+        CREDIT_LINE,
+        OVERDRAFT
+    }
+
+    public enum PrincipalRepaymentMethod {
+        EQUAL,
+        INSTALLMENT_METHOD,
+        FLEXIBLE
+    }
+
+    @Getter
+    public enum CollateralType {
+        REAL_ESTATE("Bất động sản"),
+        VEHICLE("Phương tiện vận tải"),
+        DEPOSIT("Tiền gửi"),
+        SECURITIES("Chứng khoán"),
+        NONE("Không có");
+
+        private final String vietnameseName;
+        CollateralType(String vietnameseName) { this.vietnameseName = vietnameseName; }
+    }
+
+    public enum CollateralOwnerType {
+        BORROWER,
+        SPOUSE,
+        CO_OWNER,
+        THIRD_PARTY
+    }
+
+    @Getter
+    public enum InsurancePackage {
+        A("Gói A"),
+        B("Gói B"),
+        NONE("Không tham gia");
+
+        private final String vietnameseName;
+        InsurancePackage(String vietnameseName) { this.vietnameseName = vietnameseName; }
+    }
+
+    public enum InsurancePaymentMethod {
+        LUMP_SUM,
+        ANNUAL
     }
 
     // ==================== HELPER METHODS ====================
