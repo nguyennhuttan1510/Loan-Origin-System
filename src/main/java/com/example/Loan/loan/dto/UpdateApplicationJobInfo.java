@@ -21,6 +21,10 @@ public class UpdateApplicationJobInfo {
     @Size(max = 500, message = "Địa chỉ công ty tối đa 500 ký tự")
     private String employerAddress;
 
+    @Pattern(regexp = "^(\\d{9,11})?$", message = "Điện thoại cơ quan không hợp lệ")
+    @Size(max = 20)
+    private String employerPhone;
+
     @Size(max = 100, message = "Ngành nghề tối đa 100 ký tự")
     private String industry;
 

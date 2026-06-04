@@ -22,6 +22,16 @@ public class UpdateApplicationFinanceInfo {
     @Size(max = 500, message = "Nguồn thu nhập khác tối đa 500 ký tự")
     private String otherIncomeSource;
 
+    @DecimalMin(value = "0.00", message = "Thu nhập kinh doanh không được âm")
+    @DecimalMax(value = "10000000000.00", message = "Thu nhập kinh doanh tối đa 10 tỷ VND")
+    @Digits(integer = 15, fraction = 2, message = "Thu nhập kinh doanh không hợp lệ")
+    private BigDecimal businessIncome;
+
+    @DecimalMin(value = "0.00", message = "Thu nhập cho thuê không được âm")
+    @DecimalMax(value = "10000000000.00", message = "Thu nhập cho thuê tối đa 10 tỷ VND")
+    @Digits(integer = 15, fraction = 2, message = "Thu nhập cho thuê không hợp lệ")
+    private BigDecimal rentalIncome;
+
     @DecimalMin(value = "0.00", message = "Chi tiêu hàng tháng không được âm")
     @Digits(integer = 15, fraction = 2, message = "Chi tiêu không hợp lệ")
     private BigDecimal monthlyExpenses;
