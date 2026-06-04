@@ -192,7 +192,7 @@ public class ApplicationService {
                 .borrowerName("")
                 // personal info
                 .age(app.getAge())
-                .gender(app.getGender())
+                .gender(app.getGender() != null ? app.getGender().name() : null)
                 .maritalStatus(app.getMaritalStatus() != null ? app.getMaritalStatus().name() : null)
                 .numberOfDependents(app.getNumberOfDependents())
                 .educationLevel(app.getEducationLevel() != null ? app.getEducationLevel().name() : null)
@@ -312,6 +312,48 @@ public class ApplicationService {
                 .expiresAt(app.getExpiresAt() != null ? app.getExpiresAt().toString() : null)
                 .createdAt(app.getCreatedAt() != null ? app.getCreatedAt().toString() : null)
                 .updatedAt(app.getUpdatedAt() != null ? app.getUpdatedAt().toString() : null)
+                // ── Step 1 new ────────────────────────────────────────────────────────
+                .nationalIdIssueDate(app.getNationalIdIssueDate() != null ? app.getNationalIdIssueDate().toString() : null)
+                .nationalIdIssuePlace(app.getNationalIdIssuePlace())
+                .landlinePhone(app.getLandlinePhone())
+                .bidvRelationship(app.getBidvRelationship() != null ? app.getBidvRelationship().name() : null)
+                // ── Step 2 new ────────────────────────────────────────────────────────
+                .employerPhone(app.getEmployerPhone())
+                .businessIncome(app.getBusinessIncome() != null ? app.getBusinessIncome().longValue() : null)
+                .rentalIncome(app.getRentalIncome() != null ? app.getRentalIncome().longValue() : null)
+                // ── Step 3 new ────────────────────────────────────────────────────────
+                .emergencyContactAddress(app.getEmergencyContactAddress())
+                .referenceName2(app.getReferenceName2())
+                .referencePhone2(app.getReferencePhone2())
+                .referenceRelation2(app.getReferenceRelation2())
+                .existingCustomer(app.getExistingCustomer())
+                .accountNumber(app.getAccountNumber())
+                .coborrowerName(app.getCoborrowerName())
+                .coborrowerDateOfBirth(app.getCoborrowerDateOfBirth() != null ? app.getCoborrowerDateOfBirth().toString() : null)
+                .coborrowerGender(app.getCoborrowerGender())
+                .coborrowerIdNumber(app.getCoborrowerIdNumber())
+                .coborrowerIdIssueDate(app.getCoborrowerIdIssueDate() != null ? app.getCoborrowerIdIssueDate().toString() : null)
+                .coborrowerIdIssuePlace(app.getCoborrowerIdIssuePlace())
+                .coborrowerCurrentAddress(app.getCoborrowerCurrentAddress())
+                .coborrowerMobilePhone(app.getCoborrowerMobilePhone())
+                .coborrowerMonthlyIncome(app.getCoborrowerMonthlyIncome() != null ? app.getCoborrowerMonthlyIncome().longValue() : null)
+                // ── Step 4 new ────────────────────────────────────────────────────────
+                .addressLine2(app.getAddressLine2())
+                .city(app.getCity())
+                .state(app.getState())
+                .postalCode(app.getPostalCode())
+                .country(app.getCountry())
+                // ── Step 5 new ────────────────────────────────────────────────────────
+                .loanMethod(app.getLoanMethod() != null ? app.getLoanMethod().name() : null)
+                .repaymentSource(app.getRepaymentSource())
+                .principalRepaymentPeriod(app.getPrincipalRepaymentPeriod() != null ? app.getPrincipalRepaymentPeriod().name() : null)
+                .interestRepaymentPeriod(app.getInterestRepaymentPeriod() != null ? app.getInterestRepaymentPeriod().name() : null)
+                .principalRepaymentMethod(app.getPrincipalRepaymentMethod() != null ? app.getPrincipalRepaymentMethod().name() : null)
+                .repaymentAccountNumber(app.getRepaymentAccountNumber())
+                .collateralType(app.getCollateralType() != null ? app.getCollateralType().name() : null)
+                .collateralOwnerType(app.getCollateralOwnerType() != null ? app.getCollateralOwnerType().name() : null)
+                .insurancePackage(app.getInsurancePackage() != null ? app.getInsurancePackage().name() : null)
+                .insurancePaymentMethod(app.getInsurancePaymentMethod() != null ? app.getInsurancePaymentMethod().name() : null)
                 .build();
     }
 
@@ -388,6 +430,9 @@ public class ApplicationService {
         if (payload.getFinanceInfo() != null) {
             loanApplicationUpdate = loanApplicationStructMapper.updateLoanApplicationFromDto(payload.getFinanceInfo(), loanApplication);
             loanApplicationUpdate.calculateTotalIncome();
+        }
+        if (payload.getRelationshipInfo() != null) {
+            loanApplicationUpdate = loanApplicationStructMapper.updateLoanApplicationFromDto(payload.getRelationshipInfo(), loanApplication);
         }
 
         if (loanApplicationUpdate == null) throw new IllegalArgumentException("Bad request");
