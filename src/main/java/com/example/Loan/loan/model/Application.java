@@ -744,23 +744,35 @@ public class Application {
         POS
     }
 
+    /**
+     * Quan hệ tín dụng với BIDV
+     */
     public enum BidvRelationship {
         EXISTING,
         NEW
     }
 
+    /**
+     * Phương thức vay
+     */
     public enum LoanMethod {
         INSTALLMENT,
         CREDIT_LINE,
         OVERDRAFT
     }
 
+    /**
+     * Hình thức trả nợ gốc
+     */
     public enum PrincipalRepaymentMethod {
         EQUAL,
         INSTALLMENT_METHOD,
         FLEXIBLE
     }
 
+    /**
+     * Loại tài sản bảo đảm
+     */
     @Getter
     public enum CollateralType {
         REAL_ESTATE("Bất động sản"),
@@ -770,9 +782,16 @@ public class Application {
         NONE("Không có");
 
         private final String vietnameseName;
-        CollateralType(String vietnameseName) { this.vietnameseName = vietnameseName; }
+
+        CollateralType(String vietnameseName) {
+            this.vietnameseName = vietnameseName;
+        }
+
     }
 
+    /**
+     * Loại chủ sở hữu tài sản bảo đảm
+     */
     public enum CollateralOwnerType {
         BORROWER,
         SPOUSE,
@@ -780,6 +799,9 @@ public class Application {
         THIRD_PARTY
     }
 
+    /**
+     * Gói bảo hiểm
+     */
     @Getter
     public enum InsurancePackage {
         A("Gói A"),
@@ -787,9 +809,16 @@ public class Application {
         NONE("Không tham gia");
 
         private final String vietnameseName;
-        InsurancePackage(String vietnameseName) { this.vietnameseName = vietnameseName; }
+
+        InsurancePackage(String vietnameseName) {
+            this.vietnameseName = vietnameseName;
+        }
+
     }
 
+    /**
+     * Hình thức thanh toán bảo hiểm
+     */
     public enum InsurancePaymentMethod {
         LUMP_SUM,
         ANNUAL
