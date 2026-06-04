@@ -194,7 +194,7 @@ public class LoanApplicationSeederServiceImpl implements SeederService{
                         .borrowerId("borrower-005").borrowerName("Hoang Van Em").age(27).gender("male").maritalStatus(Application.MaritalStatus.SINGLE.name())
                         .loanProductCode("EL-001").requestedAmount(350_000_000).requestedTenureMonths(96)
                         .purpose("Du học Thạc sĩ tại Đại học Melbourne, Úc").channel("CUSTOMER_SELF")
-                        .employmentType(Application.EmploymentType.FULL_TIME.name()).employerName("Trường THPT Nguyễn Huệ").industry("EDUCATION")
+                        .employmentType(Application.EmploymentType.PART_TIME.name()).employerName("Trường THPT Nguyễn Huệ").industry("EDUCATION")
                         .jobTitle("Giáo viên bán thời gian").employmentDurationMonths(10).contractType(Application.ContractType.FIXED_TERM.name())
                         .monthlyIncome(10_000_000).otherIncome(3_000_000).totalMonthlyIncome(13_000_000)
                         .monthlyDebtPayments(5_200_000).dtiRatio(dti(10_000_000, 3_000_000, 5_200_000))

@@ -8,6 +8,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.boot.ApplicationArguments;
 import org.springframework.boot.ApplicationRunner;
 import org.springframework.stereotype.Component;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
@@ -177,6 +178,7 @@ public class CategoryDataInitializer implements ApplicationRunner {
     }
 
     /** Delete all rows for this categoryId then re-insert (enum-backed categories). */
+    @Transactional
     private void reseedEnum(String categoryId, List<CategoryOption> options) {
         repo.deleteByCategoryId(categoryId);
         options.forEach(o -> o.setCategoryId(categoryId));
