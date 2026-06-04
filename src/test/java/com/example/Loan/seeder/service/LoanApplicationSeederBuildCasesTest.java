@@ -106,4 +106,129 @@ class LoanApplicationSeederBuildCasesTest {
                     c.getApplicationNumber() + " has invalid interestRepaymentPeriod: " + val);
         }
     }
+
+    private static final Set<String> VALID_GENDER =
+            Arrays.stream(Application.Gender.values())
+                  .map(Enum::name).collect(Collectors.toSet());
+
+    private static final Set<String> VALID_BIDV_RELATIONSHIP =
+            Arrays.stream(Application.BidvRelationship.values())
+                  .map(Enum::name).collect(Collectors.toSet());
+
+    private static final Set<String> VALID_LOAN_METHOD =
+            Arrays.stream(Application.LoanMethod.values())
+                  .map(Enum::name).collect(Collectors.toSet());
+
+    private static final Set<String> VALID_PRINCIPAL_REPAYMENT_METHOD =
+            Arrays.stream(Application.PrincipalRepaymentMethod.values())
+                  .map(Enum::name).collect(Collectors.toSet());
+
+    private static final Set<String> VALID_COLLATERAL_TYPE =
+            Arrays.stream(Application.CollateralType.values())
+                  .map(Enum::name).collect(Collectors.toSet());
+
+    private static final Set<String> VALID_COLLATERAL_OWNER_TYPE =
+            Arrays.stream(Application.CollateralOwnerType.values())
+                  .map(Enum::name).collect(Collectors.toSet());
+
+    private static final Set<String> VALID_INSURANCE_PACKAGE =
+            Arrays.stream(Application.InsurancePackage.values())
+                  .map(Enum::name).collect(Collectors.toSet());
+
+    private static final Set<String> VALID_INSURANCE_PAYMENT_METHOD =
+            Arrays.stream(Application.InsurancePaymentMethod.values())
+                  .map(Enum::name).collect(Collectors.toSet());
+
+    @Test
+    void allCases_gender_isValidEnumName() {
+        List<LoanApplicationSeed> cases = seeder.buildCases();
+        for (LoanApplicationSeed c : cases) {
+            assertTrue(VALID_GENDER.contains(c.getGender()),
+                    c.getApplicationNumber() + " has invalid gender: " + c.getGender());
+        }
+    }
+
+    @Test
+    void allCases_bidvRelationship_isValidEnumName() {
+        List<LoanApplicationSeed> cases = seeder.buildCases();
+        for (LoanApplicationSeed c : cases) {
+            String val = c.getBidvRelationship();
+            if (val != null && !val.isEmpty()) {
+                assertTrue(VALID_BIDV_RELATIONSHIP.contains(val),
+                        c.getApplicationNumber() + " has invalid bidvRelationship: " + val);
+            }
+        }
+    }
+
+    @Test
+    void allCases_loanMethod_isValidEnumName() {
+        List<LoanApplicationSeed> cases = seeder.buildCases();
+        for (LoanApplicationSeed c : cases) {
+            String val = c.getLoanMethod();
+            if (val != null && !val.isEmpty()) {
+                assertTrue(VALID_LOAN_METHOD.contains(val),
+                        c.getApplicationNumber() + " has invalid loanMethod: " + val);
+            }
+        }
+    }
+
+    @Test
+    void allCases_principalRepaymentMethod_isValidEnumName() {
+        List<LoanApplicationSeed> cases = seeder.buildCases();
+        for (LoanApplicationSeed c : cases) {
+            String val = c.getPrincipalRepaymentMethod();
+            if (val != null && !val.isEmpty()) {
+                assertTrue(VALID_PRINCIPAL_REPAYMENT_METHOD.contains(val),
+                        c.getApplicationNumber() + " has invalid principalRepaymentMethod: " + val);
+            }
+        }
+    }
+
+    @Test
+    void allCases_collateralType_isValidEnumNameOrNull() {
+        List<LoanApplicationSeed> cases = seeder.buildCases();
+        for (LoanApplicationSeed c : cases) {
+            String val = c.getCollateralType();
+            if (val != null && !val.isEmpty()) {
+                assertTrue(VALID_COLLATERAL_TYPE.contains(val),
+                        c.getApplicationNumber() + " has invalid collateralType: " + val);
+            }
+        }
+    }
+
+    @Test
+    void allCases_collateralOwnerType_isValidEnumNameOrNull() {
+        List<LoanApplicationSeed> cases = seeder.buildCases();
+        for (LoanApplicationSeed c : cases) {
+            String val = c.getCollateralOwnerType();
+            if (val != null && !val.isEmpty()) {
+                assertTrue(VALID_COLLATERAL_OWNER_TYPE.contains(val),
+                        c.getApplicationNumber() + " has invalid collateralOwnerType: " + val);
+            }
+        }
+    }
+
+    @Test
+    void allCases_insurancePackage_isValidEnumNameOrNull() {
+        List<LoanApplicationSeed> cases = seeder.buildCases();
+        for (LoanApplicationSeed c : cases) {
+            String val = c.getInsurancePackage();
+            if (val != null && !val.isEmpty()) {
+                assertTrue(VALID_INSURANCE_PACKAGE.contains(val),
+                        c.getApplicationNumber() + " has invalid insurancePackage: " + val);
+            }
+        }
+    }
+
+    @Test
+    void allCases_insurancePaymentMethod_isValidEnumNameOrNull() {
+        List<LoanApplicationSeed> cases = seeder.buildCases();
+        for (LoanApplicationSeed c : cases) {
+            String val = c.getInsurancePaymentMethod();
+            if (val != null && !val.isEmpty()) {
+                assertTrue(VALID_INSURANCE_PAYMENT_METHOD.contains(val),
+                        c.getApplicationNumber() + " has invalid insurancePaymentMethod: " + val);
+            }
+        }
+    }
 }

@@ -43,7 +43,7 @@ class ApplicationServiceGetFormDataTest {
                 .applicationNumber("APP-2026-0001")
                 .borrowerId(borrowerId)
                 .age(30)
-                .gender("MALE")
+                .gender(Application.Gender.MALE)
                 .status(Application.ApplicationStatus.DRAFT)
                 .build();
 
@@ -82,7 +82,7 @@ class ApplicationServiceGetFormDataTest {
                 .applicationNumber("APP-2026-0002")
                 .borrowerId(null)
                 .age(25)
-                .gender("FEMALE")
+                .gender(Application.Gender.FEMALE)
                 .status(Application.ApplicationStatus.DRAFT)
                 .build();
 
@@ -103,7 +103,7 @@ class ApplicationServiceGetFormDataTest {
                 .applicationNumber("APP-2026-0003")
                 .borrowerId(borrowerId)
                 .age(35)
-                .gender("MALE")
+                .gender(Application.Gender.MALE)
                 .status(Application.ApplicationStatus.SUBMITTED)
                 .build();
 

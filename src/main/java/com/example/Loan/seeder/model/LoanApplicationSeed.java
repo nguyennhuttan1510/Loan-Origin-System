@@ -62,6 +62,24 @@ public class LoanApplicationSeed {
     private String referenceAddress1;
     private String existingCustomer;
     private String accountNumber;
+    // form fields — customerInfo bổ sung
+    private String landlinePhone;
+    // form fields — customerRelationship bổ sung
+    private String referenceName2;
+    private String referencePhone2;
+    private String referenceRelation2;
+    // form fields — coborrower
+    private String coborrowerName;
+    private String coborrowerDateOfBirth;
+    private String coborrowerGender;
+    private String coborrowerIdNumber;
+    private String coborrowerIdIssueDate;
+    private String coborrowerIdIssuePlace;
+    private String coborrowerCurrentAddress;
+    private String coborrowerMobilePhone;
+    private String coborrowerMonthlyIncome;
+    // form fields — loanInfo bổ sung
+    private String repaymentAccountNumber;
     // form fields — customerLocation
     private String permanentAddress;
     private String addressLine1;
