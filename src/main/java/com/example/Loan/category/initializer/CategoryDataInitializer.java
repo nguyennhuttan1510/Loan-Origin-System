@@ -23,12 +23,12 @@ public class CategoryDataInitializer implements ApplicationRunner {
 
         // ── Non-enum categories: skip if already seeded ──────────────────
         seed("gender", List.of(
-                opt("Nam", "male", null),
-                opt("Nữ", "female", null)));
+                opt("Nam", Application.Gender.MALE.name(), null),
+                opt("Nữ", Application.Gender.FEMALE.name(), null)));
 
-        seed("bidv_relationship", List.of(
-                opt("Đã vay vốn tại BIDV", "existing", null),
-                opt("Chưa vay vốn tại BIDV", "new", null)));
+        reseedEnum("bidv_relationship", List.of(
+                opt("Đã vay vốn tại BIDV", Application.BidvRelationship.EXISTING.name(), null),
+                opt("Chưa vay vốn tại BIDV", Application.BidvRelationship.NEW.name(), null)));
 
         seed("income_source", List.of(
                 opt("Cho thuê tài sản", "rental", null),
@@ -59,10 +59,10 @@ public class CategoryDataInitializer implements ApplicationRunner {
                 opt("Vay du học", "study-abroad", null),
                 opt("Tiêu dùng khác", "consumer", null)));
 
-        seed("loan_method", List.of(
-                opt("Theo món", "installment", null),
-                opt("Theo hạn mức", "credit-line", null),
-                opt("Thấu chi", "overdraft", null)));
+        reseedEnum("loan_method", List.of(
+                opt("Theo món",       Application.LoanMethod.INSTALLMENT.name(),  null),
+                opt("Theo hạn mức",   Application.LoanMethod.CREDIT_LINE.name(),  null),
+                opt("Thấu chi",       Application.LoanMethod.OVERDRAFT.name(),    null)));
 
         seed("loan_term", List.of(
                 opt("12 tháng", "12", null),
@@ -76,48 +76,48 @@ public class CategoryDataInitializer implements ApplicationRunner {
                 opt("180 tháng", "180", null),
                 opt("240 tháng", "240", null)));
 
-        seed("principal_repayment_method", List.of(
-                opt("Trả đều", "equal", null),
-                opt("Trả góp", "installment", null),
-                opt("Trả linh hoạt", "flexible", null)));
+        reseedEnum("principal_repayment_method", List.of(
+                opt("Trả đều",       Application.PrincipalRepaymentMethod.EQUAL.name(),              null),
+                opt("Trả góp",       Application.PrincipalRepaymentMethod.INSTALLMENT_METHOD.name(), null),
+                opt("Trả linh hoạt", Application.PrincipalRepaymentMethod.FLEXIBLE.name(),           null)));
 
         seed("repayment_method", List.of(
                 opt("Nộp tiền mặt", "cash", null),
                 opt("Chuyển khoản", "transfer", null),
                 opt("Tự động trừ tài khoản", "auto-debit", null)));
 
-        seed("collateral_type", List.of(
-                opt("Bất động sản", "real-estate", null),
-                opt("Phương tiện vận tải", "vehicle", null),
-                opt("Tiền gửi", "deposit", null),
-                opt("Chứng khoán", "securities", null),
-                opt("Không có", "none", null)));
+        reseedEnum("collateral_type", List.of(
+                opt("Bất động sản",           Application.CollateralType.REAL_ESTATE.name(), null),
+                opt("Phương tiện vận tải",    Application.CollateralType.VEHICLE.name(),    null),
+                opt("Tiền gửi",               Application.CollateralType.DEPOSIT.name(),    null),
+                opt("Chứng khoán",            Application.CollateralType.SECURITIES.name(), null),
+                opt("Không có",               Application.CollateralType.NONE.name(),       null)));
 
-        seed("collateral_owner_type", List.of(
-                opt("Bên vay", "borrower", null),
-                opt("Vợ/Chồng bên vay", "spouse", null),
-                opt("Bên vay và đồng chủ sở hữu", "co-owner", null),
-                opt("Bên thứ ba", "third-party", null)));
+        reseedEnum("collateral_owner_type", List.of(
+                opt("Bên vay",                   Application.CollateralOwnerType.BORROWER.name(),     null),
+                opt("Vợ/Chồng bên vay",           Application.CollateralOwnerType.SPOUSE.name(),       null),
+                opt("Bên vay và đồng chủ sở hữu", Application.CollateralOwnerType.CO_OWNER.name(),    null),
+                opt("Bên thứ ba",                 Application.CollateralOwnerType.THIRD_PARTY.name(),  null)));
 
-        seed("insurance_package", List.of(
-                opt("Gói A (Tai nạn tối đa 1 tỷ, ốm đau 50%)", "A", null),
-                opt("Gói B (Tai nạn tối đa 1 tỷ, ốm đau 100%)", "B", null),
-                opt("Không tham gia", "none", null)));
+        reseedEnum("insurance_package", List.of(
+                opt("Gói A (Tai nạn tối đa 1 tỷ, ốm đau 50%)",   Application.InsurancePackage.A.name(),    null),
+                opt("Gói B (Tai nạn tối đa 1 tỷ, ốm đau 100%)",  Application.InsurancePackage.B.name(),    null),
+                opt("Không tham gia",                               Application.InsurancePackage.NONE.name(), null)));
 
-        seed("insurance_payment_method", List.of(
-                opt("Trả 1 lần toàn bộ phí (giảm 10%)", "lump-sum", null),
-                opt("Trả từng năm", "annual", null)));
+        reseedEnum("insurance_payment_method", List.of(
+                opt("Trả 1 lần toàn bộ phí (giảm 10%)", Application.InsurancePaymentMethod.LUMP_SUM.name(), null),
+                opt("Trả từng năm",                      Application.InsurancePaymentMethod.ANNUAL.name(),   null)));
 
         // ── Enum-backed categories: always delete + reinitialize ──────────
 
-        reseedEnum("marital_status", List.of(
+        seed("marital_status", List.of(
                 opt("Độc thân",       Application.MaritalStatus.SINGLE.name(),    null),
                 opt("Đã kết hôn",     Application.MaritalStatus.MARRIED.name(),   null),
                 opt("Đã ly hôn",      Application.MaritalStatus.DIVORCED.name(),  null),
                 opt("Góa",            Application.MaritalStatus.WIDOWED.name(),   null),
                 opt("Ly thân",        Application.MaritalStatus.SEPARATED.name(), null)));
 
-        reseedEnum("employment_status", List.of(
+        seed("employment_status", List.of(
                 opt("Toàn thời gian",  Application.EmploymentType.FULL_TIME.name(),     null),
                 opt("Bán thời gian",   Application.EmploymentType.PART_TIME.name(),     null),
                 opt("Tự kinh doanh",   Application.EmploymentType.SELF_EMPLOYED.name(), null),
@@ -128,7 +128,7 @@ public class CategoryDataInitializer implements ApplicationRunner {
                 opt("Thất nghiệp",     Application.EmploymentType.UNEMPLOYED.name(),    null),
                 opt("Nội trợ",         Application.EmploymentType.HOMEMAKER.name(),     null)));
 
-        reseedEnum("residence_type", List.of(
+        seed("residence_type", List.of(
                 opt("Sở hữu",                Application.ResidenceType.OWNED.name(),                null),
                 opt("Đang thế chấp",          Application.ResidenceType.MORTGAGED.name(),            null),
                 opt("Thuê",                   Application.ResidenceType.RENTED.name(),               null),
@@ -137,7 +137,7 @@ public class CategoryDataInitializer implements ApplicationRunner {
                 opt("Do công ty cung cấp",    Application.ResidenceType.COMPANY_PROVIDED.name(),     null),
                 opt("Khác",                   Application.ResidenceType.OTHER.name(),                null)));
 
-        reseedEnum("repayment_period", List.of(
+        seed("repayment_period", List.of(
                 opt("Hàng ngày",           LoanProduct.RepaymentFrequency.DAILY.name(),         null),
                 opt("Hàng tuần",           LoanProduct.RepaymentFrequency.WEEKLY.name(),        null),
                 opt("2 tuần/lần",          LoanProduct.RepaymentFrequency.BIWEEKLY.name(),      null),
@@ -147,18 +147,18 @@ public class CategoryDataInitializer implements ApplicationRunner {
                 opt("Hàng năm",            LoanProduct.RepaymentFrequency.ANNUALLY.name(),      null),
                 opt("Trả một lần cuối kỳ", LoanProduct.RepaymentFrequency.BULLET.name(),        null)));
 
-        reseedEnum("interest_repayment_period", List.of(
+        seed("interest_repayment_period", List.of(
                 opt("Hàng tháng", LoanProduct.RepaymentFrequency.MONTHLY.name(),   null),
                 opt("Hàng quý",   LoanProduct.RepaymentFrequency.QUARTERLY.name(), null)));
 
-        reseedEnum("contract_type", List.of(
+        seed("contract_type", List.of(
                 opt("Hợp đồng không xác định thời hạn", Application.ContractType.PERMANENT.name(),  null),
                 opt("Hợp đồng xác định thời hạn",       Application.ContractType.FIXED_TERM.name(), null),
                 opt("Hợp đồng thử việc",                Application.ContractType.PROBATION.name(),  null),
                 opt("Hợp đồng theo mùa vụ",             Application.ContractType.SEASONAL.name(),   null),
                 opt("Hợp đồng tư vấn",                  Application.ContractType.CONSULTANT.name(), null)));
 
-        reseedEnum("education_level", List.of(
+        seed("education_level", List.of(
                 opt("Tiểu học",            Application.EducationLevel.PRIMARY.name(),     null),
                 opt("Trung học cơ sở",     Application.EducationLevel.SECONDARY.name(),   null),
                 opt("Trung học phổ thông", Application.EducationLevel.HIGH_SCHOOL.name(), null),
