@@ -95,6 +95,44 @@ public class Application {
     @Column(columnDefinition = "TEXT")
     private String purposeDetails;
 
+    @Enumerated(EnumType.STRING)
+    @Column(name = "loan_method", length = 30)
+    private LoanMethod loanMethod;
+
+    @Column(name = "repayment_source", length = 500)
+    private String repaymentSource;
+
+    @Enumerated(EnumType.STRING)
+    @Column(name = "principal_repayment_period", length = 30)
+    private LoanProduct.RepaymentFrequency principalRepaymentPeriod;
+
+    @Enumerated(EnumType.STRING)
+    @Column(name = "interest_repayment_period", length = 30)
+    private LoanProduct.RepaymentFrequency interestRepaymentPeriod;
+
+    @Enumerated(EnumType.STRING)
+    @Column(name = "principal_repayment_method", length = 30)
+    private PrincipalRepaymentMethod principalRepaymentMethod;
+
+    @Column(name = "repayment_account_number", length = 50)
+    private String repaymentAccountNumber;
+
+    @Enumerated(EnumType.STRING)
+    @Column(name = "collateral_type", length = 30)
+    private CollateralType collateralType;
+
+    @Enumerated(EnumType.STRING)
+    @Column(name = "collateral_owner_type", length = 30)
+    private CollateralOwnerType collateralOwnerType;
+
+    @Enumerated(EnumType.STRING)
+    @Column(name = "insurance_package", length = 10)
+    private InsurancePackage insurancePackage;
+
+    @Enumerated(EnumType.STRING)
+    @Column(name = "insurance_payment_method", length = 20)
+    private InsurancePaymentMethod insurancePaymentMethod;
+
     // ==================== THÔNG TIN VIỆC LÀM ====================
 
     /**
@@ -144,6 +182,15 @@ public class Application {
     @Enumerated(EnumType.STRING)
     @Column(length = 30)
     private ContractType contractType;
+
+    @Column(name = "employer_phone", length = 20)
+    private String employerPhone;
+
+    @Column(name = "business_income", precision = 15, scale = 2)
+    private BigDecimal businessIncome;
+
+    @Column(name = "rental_income", precision = 15, scale = 2)
+    private BigDecimal rentalIncome;
 
     // ==================== THÔNG TIN TÀI CHÍNH ====================
 
@@ -292,6 +339,21 @@ public class Application {
     @Column(length = 500)
     private String currentAddress;
 
+    @Column(name = "address_line2", length = 500)
+    private String addressLine2;
+
+    @Column(name = "city", length = 100)
+    private String city;
+
+    @Column(name = "state", length = 100)
+    private String state;
+
+    @Column(name = "postal_code", length = 10)
+    private String postalCode;
+
+    @Column(name = "country", length = 50)
+    private String country;
+
     /**
      * Số điện thoại khẩn cấp
      */
@@ -310,6 +372,21 @@ public class Application {
     @Column(length = 50)
     private String emergencyContactRelationship;
 
+    // ── Thông tin CMND / liên lạc bổ sung (FE-only) ─────────────────────────────
+
+    @Column(name = "national_id_issue_date")
+    private LocalDate nationalIdIssueDate;
+
+    @Column(name = "national_id_issue_place", length = 200)
+    private String nationalIdIssuePlace;
+
+    @Column(name = "landline_phone", length = 20)
+    private String landlinePhone;
+
+    @Enumerated(EnumType.STRING)
+    @Column(name = "bidv_relationship", length = 20)
+    private BidvRelationship bidvRelationship;
+
     // ==================== THÔNG TIN NGƯỜI BẢO LÃNH ====================
 
     /**
@@ -322,6 +399,55 @@ public class Application {
      * Số lượng người bảo lãnh
      */
     private Integer numberOfGuarantors = 0;
+
+    // ── Người tham chiếu 2 & thông tin bổ sung (FE-only) ────────────────────────
+
+    @Column(name = "emergency_contact_address", length = 500)
+    private String emergencyContactAddress;
+
+    @Column(name = "reference_name2", length = 100)
+    private String referenceName2;
+
+    @Column(name = "reference_phone2", length = 20)
+    private String referencePhone2;
+
+    @Column(name = "reference_relation2", length = 50)
+    private String referenceRelation2;
+
+    @Column(name = "existing_customer", length = 10)
+    private String existingCustomer;
+
+    @Column(name = "account_number", length = 50)
+    private String accountNumber;
+
+    // ── Thông tin người đồng trả nợ (FE-only, denormalized) ─────────────────────
+
+    @Column(name = "coborrower_name", length = 200)
+    private String coborrowerName;
+
+    @Column(name = "coborrower_date_of_birth")
+    private LocalDate coborrowerDateOfBirth;
+
+    @Column(name = "coborrower_gender", length = 10)
+    private String coborrowerGender;
+
+    @Column(name = "coborrower_id_number", length = 20)
+    private String coborrowerIdNumber;
+
+    @Column(name = "coborrower_id_issue_date")
+    private LocalDate coborrowerIdIssueDate;
+
+    @Column(name = "coborrower_id_issue_place", length = 200)
+    private String coborrowerIdIssuePlace;
+
+    @Column(name = "coborrower_current_address", length = 500)
+    private String coborrowerCurrentAddress;
+
+    @Column(name = "coborrower_mobile_phone", length = 20)
+    private String coborrowerMobilePhone;
+
+    @Column(name = "coborrower_monthly_income", precision = 15, scale = 2)
+    private BigDecimal coborrowerMonthlyIncome;
 
     // ==================== CREDIT BUREAU DATA (CIC) ====================
 
