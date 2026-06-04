@@ -56,5 +56,12 @@ public interface LoanApplicationStructMapper {
                 UpdateApplicationFinanceInfo dto,
                 @MappingTarget Application entity
         );
+
+        @BeanMapping(nullValuePropertyMappingStrategy =
+                NullValuePropertyMappingStrategy.IGNORE)
+        Application updateLoanApplicationFromDto(
+                UpdateApplicationRelationshipInfo dto,
+                @MappingTarget Application entity
+        );
 }
 
