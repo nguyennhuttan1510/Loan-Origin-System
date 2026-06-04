@@ -31,6 +31,12 @@ public class ApplicationFormDataResponse {
     private Integer numberOfDependents;
     private String educationLevel;
 
+    // ── Step 1 new fields ────────────────────────────────────────────────────────
+    private String nationalIdIssueDate;       // LocalDate → ISO string (yyyy-MM-dd)
+    private String nationalIdIssuePlace;
+    private String landlinePhone;
+    private String bidvRelationship;          // BidvRelationship enum → name()
+
     // ── loan request ─────────────────────────────────────────────────────────────
     private Long   loanProductId;
     private String loanProductCode;
@@ -41,6 +47,18 @@ public class ApplicationFormDataResponse {
     private String purposeDetails;
     private String channel;
 
+    // ── Step 5 new loan fields ────────────────────────────────────────────────────
+    private String loanMethod;                // LoanMethod enum → name()
+    private String repaymentSource;
+    private String principalRepaymentPeriod;  // RepaymentFrequency → name()
+    private String interestRepaymentPeriod;   // RepaymentFrequency → name()
+    private String principalRepaymentMethod;  // PrincipalRepaymentMethod → name()
+    private String repaymentAccountNumber;
+    private String collateralType;            // CollateralType enum → name()
+    private String collateralOwnerType;       // CollateralOwnerType enum → name()
+    private String insurancePackage;          // InsurancePackage enum → name()
+    private String insurancePaymentMethod;    // InsurancePaymentMethod enum → name()
+
     // ── employment ───────────────────────────────────────────────────────────────
     private String employmentType;
     private String employerName;
@@ -50,6 +68,11 @@ public class ApplicationFormDataResponse {
     private String employmentStartDate;       // LocalDate → ISO string (yyyy-MM-dd)
     private String contractType;
     private String employerAddress;
+
+    // ── Step 2 new fields ────────────────────────────────────────────────────────
+    private String employerPhone;
+    private Long   businessIncome;
+    private Long   rentalIncome;
 
     // ── income ───────────────────────────────────────────────────────────────────
     private String incomeSource;              // maps from otherIncomeSource
@@ -62,6 +85,14 @@ public class ApplicationFormDataResponse {
     // ── location ─────────────────────────────────────────────────────────────────
     private String permanentAddress;
     private String addressLine1;              // maps from currentAddress
+
+    // ── Step 4 new fields ────────────────────────────────────────────────────────
+    private String addressLine2;
+    private String city;
+    private String state;
+    private String postalCode;
+    private String country;
+
     private String residenceType;
     private Integer residenceDurationMonths;  // raw value in months
     private String yearsAtAddress;            // computed: residenceDurationMonths / 12
@@ -70,6 +101,24 @@ public class ApplicationFormDataResponse {
     private String emergencyContactPhone;
     private String emergencyContactName;
     private String emergencyContactRelationship;
+
+    // ── Step 3 new fields ────────────────────────────────────────────────────────
+    private String emergencyContactAddress;
+    private String referenceName2;
+    private String referencePhone2;
+    private String referenceRelation2;
+    private String existingCustomer;
+    private String accountNumber;
+    // coborrower
+    private String coborrowerName;
+    private String coborrowerDateOfBirth;     // LocalDate → ISO string
+    private String coborrowerGender;
+    private String coborrowerIdNumber;
+    private String coborrowerIdIssueDate;     // LocalDate → ISO string
+    private String coborrowerIdIssuePlace;
+    private String coborrowerCurrentAddress;
+    private String coborrowerMobilePhone;
+    private Long   coborrowerMonthlyIncome;
 
     // ── assets ───────────────────────────────────────────────────────────────────
     private Long   totalAssets;
