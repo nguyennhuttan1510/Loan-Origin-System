@@ -8,4 +8,5 @@ import java.util.List;
 public interface CategoryOptionRepository extends JpaRepository<CategoryOption, Long> {
     List<CategoryOption> findByCategoryIdOrderByIdAsc(String categoryId);
     boolean existsByCategoryId(String categoryId);
+    void deleteByCategoryId(String categoryId);
 }
