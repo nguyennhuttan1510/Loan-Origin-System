@@ -17,4 +17,6 @@ public class UpdateApplicationRequest {
     private UpdateApplicationJobInfo jobInfo;
 
     private UpdateApplicationLoanInfo loanInfo;
+
+    private UpdateApplicationRelationshipInfo relationshipInfo;
 }
