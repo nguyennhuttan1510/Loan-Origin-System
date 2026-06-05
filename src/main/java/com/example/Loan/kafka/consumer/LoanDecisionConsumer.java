@@ -65,6 +65,20 @@ public class LoanDecisionConsumer {
                 .build());
     }
 
+    // ── Rejected → update status ──────────────────────────────────────────────
+
+    @KafkaListener(topics = LoanTopics.DECISION_REJECTED)
+    public void onRejected(LoanRejectedEvent event) {
+        // For manual rejections the status is already set to REJECTED in ApplicationService
+        // before publishing the event, so changeStatus is a no-op in that case (status is REJECTED
+        // which has no outgoing transitions). We guard against the state-machine error here.
+        try {
+            changeStatus(event);
+        } catch (IllegalStateException ignored) {
+            // Status was already set to REJECTED by the manual-reject service path; nothing to do.
+        }
+    }
+
     // ── helpers ───────────────────────────────────────────────────────────────
 
     private void changeStatus(LoanEvent event) {

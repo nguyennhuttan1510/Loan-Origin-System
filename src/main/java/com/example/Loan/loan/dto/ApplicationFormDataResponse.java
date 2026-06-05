@@ -25,7 +25,9 @@ public class ApplicationFormDataResponse {
     private String borrowerName;
 
     // ── personal info ───────────────────────────────────────────────────────────
-    private Integer age;
+    private String dateOfBirth;
+    private String nationalId;
+    private String phoneNumber;
     private String gender;
     private String maritalStatus;
     private Integer numberOfDependents;
@@ -35,7 +37,7 @@ public class ApplicationFormDataResponse {
     private String nationalIdIssueDate;       // LocalDate → ISO string (yyyy-MM-dd)
     private String nationalIdIssuePlace;
     private String landlinePhone;
-    private String bidvRelationship;          // BidvRelationship enum → name()
+    private String hasRelationship;
 
     // ── loan request ─────────────────────────────────────────────────────────────
     private Long   loanProductId;

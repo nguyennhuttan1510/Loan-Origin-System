@@ -191,7 +191,9 @@ public class ApplicationService {
                 .borrower(borrower)
                 .borrowerName("")
                 // personal info
-                .age(app.getAge())
+                .dateOfBirth(app.getDateOfBirth() != null ? app.getDateOfBirth().toString() : null)
+                .nationalId(app.getNationalId())
+                .phoneNumber(app.getPhoneNumber())
                 .gender(app.getGender() != null ? app.getGender().name() : null)
                 .maritalStatus(app.getMaritalStatus() != null ? app.getMaritalStatus().name() : null)
                 .numberOfDependents(app.getNumberOfDependents())
@@ -316,7 +318,7 @@ public class ApplicationService {
                 .nationalIdIssueDate(app.getNationalIdIssueDate() != null ? app.getNationalIdIssueDate().toString() : null)
                 .nationalIdIssuePlace(app.getNationalIdIssuePlace())
                 .landlinePhone(app.getLandlinePhone())
-                .bidvRelationship(app.getBidvRelationship() != null ? app.getBidvRelationship().name() : null)
+                .hasRelationship(app.getHasRelationship() != null ? app.getHasRelationship().name() : null)
                 // ── Step 2 new ────────────────────────────────────────────────────────
                 .employerPhone(app.getEmployerPhone())
                 .businessIncome(app.getBusinessIncome() != null ? app.getBusinessIncome().longValue() : null)
@@ -414,6 +416,9 @@ public class ApplicationService {
 
         if (payload.getCustomerInfo() != null) {
             loanApplicationUpdate = loanApplicationStructMapper.updateLoanApplicationFromDto(payload.getCustomerInfo(), loanApplication);
+            if (payload.getCustomerInfo().getDateOfBirth() != null) {
+                loanApplicationUpdate.setAge(DateTime.calculateAge(payload.getCustomerInfo().getDateOfBirth()));
+            }
         }
         if (payload.getCicInfo() != null) {
             loanApplicationUpdate = loanApplicationStructMapper.updateLoanApplicationFromDto(payload.getCicInfo(), loanApplication);

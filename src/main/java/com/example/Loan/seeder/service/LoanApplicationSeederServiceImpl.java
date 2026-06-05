@@ -11,6 +11,7 @@ import org.springframework.stereotype.Service;
 import tools.jackson.core.JacksonException;
 import tools.jackson.databind.ObjectMapper;
 
+import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
 import java.util.Set;
@@ -39,7 +40,7 @@ public class LoanApplicationSeederServiceImpl implements SeederService{
 
                 LoanApplicationSeed.builder()
                         .applicationNumber("APP-2024-000001")
-                        .borrowerId("borrower-001").borrowerName("Nguyen Van An").age(32).gender(Application.Gender.MALE.name()).maritalStatus(Application.MaritalStatus.MARRIED.name())
+                        .borrowerId("borrower-001").borrowerName("Nguyen Van An").age(32).dateOfBirth(LocalDate.now().minusYears(32).toString()).gender(Application.Gender.MALE.name()).maritalStatus(Application.MaritalStatus.MARRIED.name())
                         .loanProductCode("PL-001").requestedAmount(200_000_000).requestedTenureMonths(24)
                         .purpose("Tiêu dùng cá nhân và mua sắm").channel("CUSTOMER_SELF")
                         .employmentType(Application.EmploymentType.FULL_TIME.name()).employerName("Viettel Group").industry("IT")
@@ -55,9 +56,9 @@ public class LoanApplicationSeederServiceImpl implements SeederService{
                         .decisionReason("PHÊ DUYỆT TỰ ĐỘNG — Auto Score 850 ≥ 750; Risk Score 18 ≤ 35; DTI 30% ≤ 40%; CIC 750 ≥ 700; Việc làm 36 tháng ≥ 12 tháng")
                         .submittedAt("2024-03-01T08:30:00").reviewedAt("2024-03-01T08:31:22")
                         // form fields
-                        .dateOfBirth("1992-03-15").nationalId("001092003456").nationalIdIssueDate("2012-03-20")
+                        .nationalId("001092003456").nationalIdIssueDate("2012-03-20")
                         .nationalIdIssuePlace("Hà Nội").email("nguyenvanan@gmail.com").phone("0987654321")
-                        .bidvRelationship(Application.BidvRelationship.NEW.name())
+                        .hasRelationship(Application.HasRelationship.NEW.name())
                         .employerAddress("Tòa nhà Viettel, 285 Cách mạng tháng 8, Hà Nội").employerPhone("02437888888")
                         .businessIncome("0").rentalIncome("0").incomeSource("").livingExpenses("8000000")
                         .realEstateAssets("0").movableAssets("50000000").depositAssets("100000000")
@@ -75,7 +76,7 @@ public class LoanApplicationSeederServiceImpl implements SeederService{
 
                 LoanApplicationSeed.builder()
                         .applicationNumber("APP-2024-000002")
-                        .borrowerId("borrower-002").borrowerName("Tran Thi Bich").age(38).gender(Application.Gender.FEMALE.name()).maritalStatus(Application.MaritalStatus.MARRIED.name())
+                        .borrowerId("borrower-002").borrowerName("Tran Thi Bich").age(38).dateOfBirth(LocalDate.now().minusYears(38).toString()).gender(Application.Gender.FEMALE.name()).maritalStatus(Application.MaritalStatus.MARRIED.name())
                         .loanProductCode("HL-001").requestedAmount(1_500_000_000).requestedTenureMonths(240)
                         .purpose("Mua căn hộ chung cư tại TP.HCM").channel("CUSTOMER_SELF")
                         .employmentType(Application.EmploymentType.FULL_TIME.name()).employerName("Bộ Giáo dục và Đào tạo").industry("GOVERNMENT")
@@ -92,9 +93,9 @@ public class LoanApplicationSeederServiceImpl implements SeederService{
                         .decisionReason("PHÊ DUYỆT TỰ ĐỘNG — Auto Score 800 ≥ 750; Risk Score 22 ≤ 35; DTI 25% ≤ 40%; CIC 720 ≥ 700; LTV 75%")
                         .submittedAt("2024-03-05T09:15:00").reviewedAt("2024-03-05T09:16:05")
                         // form fields
-                        .dateOfBirth("1986-07-20").nationalId("001086007890").nationalIdIssueDate("2014-08-01")
+                        .nationalId("001086007890").nationalIdIssueDate("2014-08-01")
                         .nationalIdIssuePlace("TP. Hồ Chí Minh").email("tranthibibich@gmail.com").phone("0908765432")
-                        .bidvRelationship(Application.BidvRelationship.EXISTING.name())
+                        .hasRelationship(Application.HasRelationship.EXISTING.name())
                         .employerAddress("89 Đinh Tiên Hoàng, Q1, TP.HCM").employerPhone("02838225678")
                         .businessIncome("0").rentalIncome("5000000").incomeSource("rental").livingExpenses("12000000")
                         .realEstateAssets("2000000000").movableAssets("0").depositAssets("200000000")
@@ -114,7 +115,7 @@ public class LoanApplicationSeederServiceImpl implements SeederService{
 
                 LoanApplicationSeed.builder()
                         .applicationNumber("APP-2024-000003")
-                        .borrowerId("borrower-003").borrowerName("Le Van Cuong").age(45).gender(Application.Gender.MALE.name()).maritalStatus(Application.MaritalStatus.MARRIED.name())
+                        .borrowerId("borrower-003").borrowerName("Le Van Cuong").age(45).dateOfBirth(LocalDate.now().minusYears(45).toString()).gender(Application.Gender.MALE.name()).maritalStatus(Application.MaritalStatus.MARRIED.name())
                         .loanProductCode("CL-001").requestedAmount(600_000_000).requestedTenureMonths(60)
                         .purpose("Mua xe ô tô phục vụ công tác").channel("CUSTOMER_SELF")
                         .employmentType(Application.EmploymentType.FULL_TIME.name()).employerName("FPT Software").industry("IT")
@@ -131,9 +132,9 @@ public class LoanApplicationSeederServiceImpl implements SeederService{
                         .decisionReason("PHÊ DUYỆT TỰ ĐỘNG — Hồ sơ xuất sắc: Auto Score 880; Risk Score 14; DTI 24.4%")
                         .submittedAt("2024-03-10T10:00:00").reviewedAt("2024-03-10T10:01:18")
                         // form fields
-                        .dateOfBirth("1979-11-10").nationalId("001079011234").nationalIdIssueDate("2010-12-05")
+                        .nationalId("001079011234").nationalIdIssueDate("2010-12-05")
                         .nationalIdIssuePlace("Hà Nội").email("levancuong@fpt.com").phone("0965432109")
-                        .bidvRelationship(Application.BidvRelationship.EXISTING.name())
+                        .hasRelationship(Application.HasRelationship.EXISTING.name())
                         .employerAddress("FPT Cầu Giấy, 17 Duy Tân, Hà Nội").employerPhone("02437687000")
                         .businessIncome("0").rentalIncome("0").incomeSource("investment").livingExpenses("20000000")
                         .realEstateAssets("500000000").movableAssets("700000000").depositAssets("300000000")
@@ -155,7 +156,7 @@ public class LoanApplicationSeederServiceImpl implements SeederService{
 
                 LoanApplicationSeed.builder()
                         .applicationNumber("APP-2024-000004")
-                        .borrowerId("borrower-004").borrowerName("Pham Thi Dung").age(35).gender(Application.Gender.FEMALE.name()).maritalStatus(Application.MaritalStatus.SINGLE.name())
+                        .borrowerId("borrower-004").borrowerName("Pham Thi Dung").age(35).dateOfBirth(LocalDate.now().minusYears(35).toString()).gender(Application.Gender.FEMALE.name()).maritalStatus(Application.MaritalStatus.SINGLE.name())
                         .loanProductCode("BL-001").requestedAmount(100_000_000).requestedTenureMonths(36)
                         .purpose("Bổ sung vốn kinh doanh cửa hàng thời trang").channel("CUSTOMER_SELF")
                         .employmentType(Application.EmploymentType.SELF_EMPLOYED.name()).employerName("Cửa hàng Thời trang Dung").industry("RETAIL")
@@ -171,9 +172,9 @@ public class LoanApplicationSeederServiceImpl implements SeederService{
                         .decisionReason("PHÊ DUYỆT THỦ CÔNG — Thu nhập kinh doanh ổn định 20 tháng; có người bảo lãnh; 1 lần trả muộn < 10 ngày")
                         .submittedAt("2024-03-12T14:00:00").reviewedAt("2024-03-15T10:30:00")
                         // form fields
-                        .dateOfBirth("1989-04-25").nationalId("001089004321").nationalIdIssueDate("2016-05-10")
+                        .nationalId("001089004321").nationalIdIssueDate("2016-05-10")
                         .nationalIdIssuePlace("Hà Nội").email("phamthidung@gmail.com").phone("0978901234")
-                        .bidvRelationship(Application.BidvRelationship.NEW.name())
+                        .hasRelationship(Application.HasRelationship.NEW.name())
                         .employerAddress("45 Chùa Bộc, Đống Đa, Hà Nội").employerPhone("")
                         .businessIncome("18000000").rentalIncome("0").incomeSource("").livingExpenses("6000000")
                         .realEstateAssets("0").movableAssets("30000000").depositAssets("20000000")
@@ -191,7 +192,7 @@ public class LoanApplicationSeederServiceImpl implements SeederService{
 
                 LoanApplicationSeed.builder()
                         .applicationNumber("APP-2024-000005")
-                        .borrowerId("borrower-005").borrowerName("Hoang Van Em").age(27).gender(Application.Gender.MALE.name()).maritalStatus(Application.MaritalStatus.SINGLE.name())
+                        .borrowerId("borrower-005").borrowerName("Hoang Van Em").age(27).dateOfBirth(LocalDate.now().minusYears(27).toString()).gender(Application.Gender.MALE.name()).maritalStatus(Application.MaritalStatus.SINGLE.name())
                         .loanProductCode("EL-001").requestedAmount(350_000_000).requestedTenureMonths(96)
                         .purpose("Du học Thạc sĩ tại Đại học Melbourne, Úc").channel("CUSTOMER_SELF")
                         .employmentType(Application.EmploymentType.PART_TIME.name()).employerName("Trường THPT Nguyễn Huệ").industry("EDUCATION")
@@ -207,9 +208,9 @@ public class LoanApplicationSeederServiceImpl implements SeederService{
                         .decisionReason("PHÊ DUYỆT THỦ CÔNG — Mục đích giáo dục hợp lệ; 2 người bảo lãnh đủ điều kiện; thư nhập học Đại học Melbourne đã xác minh")
                         .submittedAt("2024-03-18T09:00:00").reviewedAt("2024-03-22T16:00:00")
                         // form fields
-                        .dateOfBirth("1997-09-05").nationalId("001097009567").nationalIdIssueDate("2020-09-10")
+                        .nationalId("001097009567").nationalIdIssueDate("2020-09-10")
                         .nationalIdIssuePlace("Đà Nẵng").email("hoangvanem@gmail.com").phone("0356789012")
-                        .bidvRelationship(Application.BidvRelationship.NEW.name())
+                        .hasRelationship(Application.HasRelationship.NEW.name())
                         .employerAddress("45 Lê Duẩn, Hải Châu, Đà Nẵng").employerPhone("02363822222")
                         .businessIncome("0").rentalIncome("0").incomeSource("freelance").livingExpenses("4000000")
                         .realEstateAssets("0").movableAssets("0").depositAssets("10000000")
@@ -227,7 +228,7 @@ public class LoanApplicationSeederServiceImpl implements SeederService{
 
                 LoanApplicationSeed.builder()
                         .applicationNumber("APP-2024-000006")
-                        .borrowerId("borrower-006").borrowerName("Nguyen Thi Phuong").age(40).gender(Application.Gender.FEMALE.name()).maritalStatus(Application.MaritalStatus.MARRIED.name())
+                        .borrowerId("borrower-006").borrowerName("Nguyen Thi Phuong").age(40).dateOfBirth(LocalDate.now().minusYears(40).toString()).gender(Application.Gender.FEMALE.name()).maritalStatus(Application.MaritalStatus.MARRIED.name())
                         .loanProductCode("HL-001").requestedAmount(900_000_000).requestedTenureMonths(180)
                         .purpose("Mua nhà ở cho gia đình 4 người").channel("CUSTOMER_SELF")
                         .employmentType(Application.EmploymentType.FULL_TIME.name()).employerName("Vingroup JSC").industry("REAL ESTATE")
@@ -244,9 +245,9 @@ public class LoanApplicationSeederServiceImpl implements SeederService{
                         .decisionReason("PHÊ DUYỆT CÓ ĐIỀU KIỆN — LTV 69.2%; thu nhập đủ trả EMI; yêu cầu bảo hiểm nhân thọ và xác nhận thu nhập bổ sung")
                         .submittedAt("2024-03-20T11:00:00").reviewedAt("2024-03-27T14:45:00")
                         // form fields
-                        .dateOfBirth("1984-02-14").nationalId("001084002789").nationalIdIssueDate("2013-03-01")
+                        .nationalId("001084002789").nationalIdIssueDate("2013-03-01")
                         .nationalIdIssuePlace("Bình Dương").email("nguyenthiphuong@vingroup.net").phone("0907654321")
-                        .bidvRelationship(Application.BidvRelationship.NEW.name())
+                        .hasRelationship(Application.HasRelationship.NEW.name())
                         .employerAddress("Vinhomes Grand Park, Q9, TP.HCM").employerPhone("02835683368")
                         .businessIncome("0").rentalIncome("3000000").incomeSource("rental").livingExpenses("9000000")
                         .realEstateAssets("1300000000").movableAssets("0").depositAssets("50000000")
@@ -269,7 +270,7 @@ public class LoanApplicationSeederServiceImpl implements SeederService{
 
                 LoanApplicationSeed.builder()
                         .applicationNumber("APP-2024-000007")
-                        .borrowerId("borrower-007").borrowerName("Tran Van Giang").age(29).gender(Application.Gender.MALE.name()).maritalStatus(Application.MaritalStatus.SINGLE.name())
+                        .borrowerId("borrower-007").borrowerName("Tran Van Giang").age(29).dateOfBirth(LocalDate.now().minusYears(29).toString()).gender(Application.Gender.MALE.name()).maritalStatus(Application.MaritalStatus.SINGLE.name())
                         .loanProductCode("PL-001").requestedAmount(50_000_000).requestedTenureMonths(12)
                         .purpose("Chi tiêu cá nhân").channel("CUSTOMER_SELF")
                         .employmentType(Application.EmploymentType.SELF_EMPLOYED.name()).employerName("Tự do").industry("HOSPITALITY")
@@ -285,9 +286,9 @@ public class LoanApplicationSeederServiceImpl implements SeederService{
                         .decisionReason("TỪ CHỐI TỰ ĐỘNG — Auto Score 380 < 500; Lịch sử vỡ nợ; Việc làm 2 tháng < 3 tháng; DTI 65.9% > 60%; CIC 550 < 600; Risk Score 78 > 60")
                         .submittedAt("2024-02-10T10:00:00").reviewedAt("2024-02-10T10:00:45")
                         // form fields
-                        .dateOfBirth("1995-06-20").nationalId("001095006012").nationalIdIssueDate("2018-07-01")
+                        .nationalId("001095006012").nationalIdIssueDate("2018-07-01")
                         .nationalIdIssuePlace("TP. Hồ Chí Minh").email("tranvangiang@gmail.com").phone("0356012345")
-                        .bidvRelationship(Application.BidvRelationship.NEW.name())
+                        .hasRelationship(Application.HasRelationship.NEW.name())
                         .employerAddress("").employerPhone("")
                         .businessIncome("0").rentalIncome("0").incomeSource("freelance").livingExpenses("4000000")
                         .realEstateAssets("0").movableAssets("0").depositAssets("0")
@@ -305,7 +306,7 @@ public class LoanApplicationSeederServiceImpl implements SeederService{
 
                 LoanApplicationSeed.builder()
                         .applicationNumber("APP-2024-000008")
-                        .borrowerId("borrower-008").borrowerName("Le Thi Huong").age(44).gender(Application.Gender.FEMALE.name()).maritalStatus(Application.MaritalStatus.DIVORCED.name())
+                        .borrowerId("borrower-008").borrowerName("Le Thi Huong").age(44).dateOfBirth(LocalDate.now().minusYears(44).toString()).gender(Application.Gender.FEMALE.name()).maritalStatus(Application.MaritalStatus.DIVORCED.name())
                         .loanProductCode("BL-001").requestedAmount(200_000_000).requestedTenureMonths(60)
                         .purpose("Mở rộng kinh doanh quán ăn").channel("CUSTOMER_SELF")
                         .employmentType(Application.EmploymentType.SELF_EMPLOYED.name()).employerName("Quán ăn Hương Quê").industry("HOSPITALITY")
@@ -321,9 +322,9 @@ public class LoanApplicationSeederServiceImpl implements SeederService{
                         .decisionReason("TỪ CHỐI TỰ ĐỘNG — Auto Score 440 < 500; CIC 580 < 600; DTI 64.6% > 60%; Risk Score 72 > 60; Hạn mức tín dụng 87.5%")
                         .submittedAt("2024-02-15T13:30:00").reviewedAt("2024-02-15T13:30:52")
                         // form fields
-                        .dateOfBirth("1980-12-03").nationalId("001080012456").nationalIdIssueDate("2009-01-15")
+                        .nationalId("001080012456").nationalIdIssueDate("2009-01-15")
                         .nationalIdIssuePlace("Hà Nội").email("lethihuong@gmail.com").phone("0976543210")
-                        .bidvRelationship(Application.BidvRelationship.NEW.name())
+                        .hasRelationship(Application.HasRelationship.NEW.name())
                         .employerAddress("23 Bạch Mai, Hai Bà Trưng, Hà Nội").employerPhone("")
                         .businessIncome("12000000").rentalIncome("0").incomeSource("").livingExpenses("5000000")
                         .realEstateAssets("0").movableAssets("50000000").depositAssets("0")
@@ -341,7 +342,7 @@ public class LoanApplicationSeederServiceImpl implements SeederService{
 
                 LoanApplicationSeed.builder()
                         .applicationNumber("APP-2024-000009")
-                        .borrowerId("borrower-009").borrowerName("Pham Van Ich").age(55).gender(Application.Gender.MALE.name()).maritalStatus(Application.MaritalStatus.MARRIED.name())
+                        .borrowerId("borrower-009").borrowerName("Pham Van Ich").age(55).dateOfBirth(LocalDate.now().minusYears(55).toString()).gender(Application.Gender.MALE.name()).maritalStatus(Application.MaritalStatus.MARRIED.name())
                         .loanProductCode("PDL-001").requestedAmount(20_000_000).requestedTenureMonths(3)
                         .purpose("Chi phí y tế khẩn cấp").channel("CUSTOMER_SELF")
                         .employmentType(Application.EmploymentType.UNEMPLOYED.name()).employerName("Không").industry("OTHER")
@@ -357,9 +358,9 @@ public class LoanApplicationSeederServiceImpl implements SeederService{
                         .decisionReason("TỪ CHỐI TỰ ĐỘNG — Auto Score 290 < 500; CIC 480 < 600; Lịch sử vỡ nợ; Thất nghiệp 0 tháng < 3 tháng; DTI 70% > 60%; Risk Score 88 > 60")
                         .submittedAt("2024-02-20T15:00:00").reviewedAt("2024-02-20T15:01:03")
                         // form fields
-                        .dateOfBirth("1969-08-30").nationalId("001069008901").nationalIdIssueDate("2005-09-01")
+                        .nationalId("001069008901").nationalIdIssueDate("2005-09-01")
                         .nationalIdIssuePlace("Nghệ An").email("phamvanich@gmail.com").phone("0362109876")
-                        .bidvRelationship(Application.BidvRelationship.NEW.name())
+                        .hasRelationship(Application.HasRelationship.NEW.name())
                         .employerAddress("").employerPhone("")
                         .businessIncome("0").rentalIncome("0").incomeSource("pension").livingExpenses("3000000")
                         .realEstateAssets("0").movableAssets("0").depositAssets("0")
@@ -379,7 +380,7 @@ public class LoanApplicationSeederServiceImpl implements SeederService{
 
                 LoanApplicationSeed.builder()
                         .applicationNumber("APP-2024-000010")
-                        .borrowerId("borrower-010").borrowerName("Nguyen Van Khanh").age(30).gender(Application.Gender.MALE.name()).maritalStatus(Application.MaritalStatus.SINGLE.name())
+                        .borrowerId("borrower-010").borrowerName("Nguyen Van Khanh").age(30).dateOfBirth(LocalDate.now().minusYears(30).toString()).gender(Application.Gender.MALE.name()).maritalStatus(Application.MaritalStatus.SINGLE.name())
                         .loanProductCode("PL-001").requestedAmount(150_000_000).requestedTenureMonths(48)
                         .purpose("Đầu tư học tập và nâng cao kỹ năng").channel("CUSTOMER_SELF")
                         .employmentType(Application.EmploymentType.FULL_TIME.name()).employerName("Nam A Bank").industry("FINANCE")
@@ -395,9 +396,9 @@ public class LoanApplicationSeederServiceImpl implements SeederService{
                         .decisionReason("ĐANG XEM XÉT THỦ CÔNG — Việc làm 9 tháng (6-12); DTI 39.7%; CIC 665 (650-699); Đã phân công tín dụng viên")
                         .submittedAt("2024-04-01T08:00:00")
                         // form fields
-                        .dateOfBirth("1994-11-18").nationalId("001094011345").nationalIdIssueDate("2019-12-01")
+                        .nationalId("001094011345").nationalIdIssueDate("2019-12-01")
                         .nationalIdIssuePlace("TP. Hồ Chí Minh").email("nguyenvankhanh@namabank.com.vn").phone("0358901234")
-                        .bidvRelationship(Application.BidvRelationship.NEW.name())
+                        .hasRelationship(Application.HasRelationship.NEW.name())
                         .employerAddress("22 Lê Thị Riêng, Q1, TP.HCM").employerPhone("02838261800")
                         .businessIncome("0").rentalIncome("0").incomeSource("investment").livingExpenses("5000000")
                         .realEstateAssets("0").movableAssets("30000000").depositAssets("50000000")

@@ -44,7 +44,7 @@ public class LoanApplicationSeed {
     private String nationalIdIssuePlace;
     private String email;
     private String phone;
-    private String bidvRelationship;
+    private String hasRelationship;
     // form fields — customerIncome
     private String employerAddress;
     private String employerPhone;

@@ -292,6 +292,15 @@ public class Application {
     @Column(name = "age", nullable = false)
     private Integer age;
 
+    @Column(name = "date_of_birth")
+    private LocalDate dateOfBirth;
+
+    @Column(name = "national_id", length = 20)
+    private String nationalId;
+
+    @Column(name = "phone_number", length = 20)
+    private String phoneNumber;
+
     @Enumerated(EnumType.STRING)
     @Column(name = "gender", length = 10)
     private Gender gender;
@@ -384,8 +393,8 @@ public class Application {
     private String landlinePhone;
 
     @Enumerated(EnumType.STRING)
-    @Column(name = "bidv_relationship", length = 20)
-    private BidvRelationship bidvRelationship;
+    @Column(name = "has_relationship", length = 20)
+    private HasRelationship hasRelationship;
 
     // ==================== THÔNG TIN NGƯỜI BẢO LÃNH ====================
 
@@ -873,7 +882,7 @@ public class Application {
     /**
      * Quan hệ tín dụng với BIDV
      */
-    public enum BidvRelationship {
+    public enum HasRelationship {
         EXISTING,
         NEW
     }

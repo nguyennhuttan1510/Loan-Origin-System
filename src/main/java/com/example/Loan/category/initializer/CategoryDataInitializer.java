@@ -26,9 +26,9 @@ public class CategoryDataInitializer implements ApplicationRunner {
                 opt("Nam", Application.Gender.MALE.name(), null),
                 opt("Nữ", Application.Gender.FEMALE.name(), null)));
 
-        reseedEnum("bidv_relationship", List.of(
-                opt("Đã vay vốn tại BIDV", Application.BidvRelationship.EXISTING.name(), null),
-                opt("Chưa vay vốn tại BIDV", Application.BidvRelationship.NEW.name(), null)));
+        seed("bidv_relationship", List.of(
+                opt("Đã vay vốn tại BIDV", Application.HasRelationship.EXISTING.name(), null),
+                opt("Chưa vay vốn tại BIDV", Application.HasRelationship.NEW.name(), null)));
 
         seed("income_source", List.of(
                 opt("Cho thuê tài sản", "rental", null),
@@ -59,7 +59,7 @@ public class CategoryDataInitializer implements ApplicationRunner {
                 opt("Vay du học", "study-abroad", null),
                 opt("Tiêu dùng khác", "consumer", null)));
 
-        reseedEnum("loan_method", List.of(
+        seed("loan_method", List.of(
                 opt("Theo món",       Application.LoanMethod.INSTALLMENT.name(),  null),
                 opt("Theo hạn mức",   Application.LoanMethod.CREDIT_LINE.name(),  null),
                 opt("Thấu chi",       Application.LoanMethod.OVERDRAFT.name(),    null)));
@@ -76,7 +76,7 @@ public class CategoryDataInitializer implements ApplicationRunner {
                 opt("180 tháng", "180", null),
                 opt("240 tháng", "240", null)));
 
-        reseedEnum("principal_repayment_method", List.of(
+        seed("principal_repayment_method", List.of(
                 opt("Trả đều",       Application.PrincipalRepaymentMethod.EQUAL.name(),              null),
                 opt("Trả góp",       Application.PrincipalRepaymentMethod.INSTALLMENT_METHOD.name(), null),
                 opt("Trả linh hoạt", Application.PrincipalRepaymentMethod.FLEXIBLE.name(),           null)));
@@ -86,25 +86,25 @@ public class CategoryDataInitializer implements ApplicationRunner {
                 opt("Chuyển khoản", "transfer", null),
                 opt("Tự động trừ tài khoản", "auto-debit", null)));
 
-        reseedEnum("collateral_type", List.of(
+        seed("collateral_type", List.of(
                 opt("Bất động sản",           Application.CollateralType.REAL_ESTATE.name(), null),
                 opt("Phương tiện vận tải",    Application.CollateralType.VEHICLE.name(),    null),
                 opt("Tiền gửi",               Application.CollateralType.DEPOSIT.name(),    null),
                 opt("Chứng khoán",            Application.CollateralType.SECURITIES.name(), null),
                 opt("Không có",               Application.CollateralType.NONE.name(),       null)));
 
-        reseedEnum("collateral_owner_type", List.of(
+        seed("collateral_owner_type", List.of(
                 opt("Bên vay",                   Application.CollateralOwnerType.BORROWER.name(),     null),
                 opt("Vợ/Chồng bên vay",           Application.CollateralOwnerType.SPOUSE.name(),       null),
                 opt("Bên vay và đồng chủ sở hữu", Application.CollateralOwnerType.CO_OWNER.name(),    null),
                 opt("Bên thứ ba",                 Application.CollateralOwnerType.THIRD_PARTY.name(),  null)));
 
-        reseedEnum("insurance_package", List.of(
+        seed("insurance_package", List.of(
                 opt("Gói A (Tai nạn tối đa 1 tỷ, ốm đau 50%)",   Application.InsurancePackage.A.name(),    null),
                 opt("Gói B (Tai nạn tối đa 1 tỷ, ốm đau 100%)",  Application.InsurancePackage.B.name(),    null),
                 opt("Không tham gia",                               Application.InsurancePackage.NONE.name(), null)));
 
-        reseedEnum("insurance_payment_method", List.of(
+        seed("insurance_payment_method", List.of(
                 opt("Trả 1 lần toàn bộ phí (giảm 10%)", Application.InsurancePaymentMethod.LUMP_SUM.name(), null),
                 opt("Trả từng năm",                      Application.InsurancePaymentMethod.ANNUAL.name(),   null)));
 
@@ -170,6 +170,10 @@ public class CategoryDataInitializer implements ApplicationRunner {
                 opt("Khác",                Application.EducationLevel.OTHER.name(),       null)));
     }
 
+    private void getProducts() {
+
+    }
+
     /** Skip if this categoryId already has rows (non-enum categories). */
     private void seed(String categoryId, List<CategoryOption> options) {
         if (repo.existsByCategoryId(categoryId)) return;
@@ -178,12 +182,12 @@ public class CategoryDataInitializer implements ApplicationRunner {
     }
 
     /** Delete all rows for this categoryId then re-insert (enum-backed categories). */
-    @Transactional
-    private void reseedEnum(String categoryId, List<CategoryOption> options) {
-        repo.deleteByCategoryId(categoryId);
-        options.forEach(o -> o.setCategoryId(categoryId));
-        repo.saveAll(options);
-    }
+//    @Transactional
+//    private void reseedEnum(String categoryId, List<CategoryOption> options) {
+//        repo.deleteByCategoryId(categoryId);
+//        options.forEach(o -> o.setCategoryId(categoryId));
+//        repo.saveAll(options);
+//    }
 
     private CategoryOption opt(String title, String code, String description) {
         return CategoryOption.builder()

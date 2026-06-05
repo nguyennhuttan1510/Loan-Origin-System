@@ -10,10 +10,9 @@ import java.time.LocalDate;
 @Data
 public class UpdateApplicationCustomerInfo {
 
-    @NotNull(message = "Tuổi không được để trống")
-    @Min(value = 18, message = "Tuổi tối thiểu là 18")
-    @Max(value = 70, message = "Tuổi tối đa là 70")
-    private Integer age;
+    @NotNull(message = "Ngày sinh không được để trống")
+    @Past(message = "Ngày sinh phải là ngày trong quá khứ")
+    private LocalDate dateOfBirth;
 
     @Pattern(regexp = "^(MALE|FEMALE|OTHER)$", message = "Giới tính phải là MALE, FEMALE hoặc OTHER")
     private Application.Gender gender;
@@ -67,7 +66,13 @@ public class UpdateApplicationCustomerInfo {
     @Pattern(regexp = "^(\\d{10,11})?$", message = "Điện thoại cố định không hợp lệ")
     private String landlinePhone;
 
-    private Application.BidvRelationship bidvRelationship;
+    @Size(max = 20, message = "Số CMND/CCCD tối đa 20 ký tự")
+    private String nationalId;
+
+    @Pattern(regexp = "^(\\+84|0)[0-9]{9,10}$", message = "Số điện thoại không hợp lệ")
+    private String phoneNumber;
+
+    private Application.HasRelationship hasRelationship;
 
     // ── Step 4: Thành phần địa chỉ bổ sung ─────────────────────────────────────
 

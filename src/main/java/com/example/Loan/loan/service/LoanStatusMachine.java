@@ -33,12 +33,14 @@ public class LoanStatusMachine {
             case UNDER_REVIEW -> switch (eventType) {
                 case "LoanRiskCommand" -> Application.ApplicationStatus.RISK_ASSESSMENT;
                 case "LoanCreditCheckCommand" -> Application.ApplicationStatus.CREDIT_CHECK;
+                case "LoanRejectedEvent" -> Application.ApplicationStatus.REJECTED;
                 case "LoanCanceled" -> Application.ApplicationStatus.CANCELLED;
                 default -> throwError();
             };
 
             case CREDIT_CHECK -> switch (eventType) {
                 case "LoanRiskCommand" -> Application.ApplicationStatus.RISK_ASSESSMENT;
+                case "LoanRejectedEvent" -> Application.ApplicationStatus.REJECTED;
                 case "LoanCanceled" -> Application.ApplicationStatus.CANCELLED;
                 default -> throwError();
             };
