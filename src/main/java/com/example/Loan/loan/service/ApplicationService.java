@@ -40,7 +40,9 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.Instant;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.time.Period;
 import java.util.List;
 import java.util.UUID;
 
@@ -417,7 +419,8 @@ public class ApplicationService {
         if (payload.getCustomerInfo() != null) {
             loanApplicationUpdate = loanApplicationStructMapper.updateLoanApplicationFromDto(payload.getCustomerInfo(), loanApplication);
             if (payload.getCustomerInfo().getDateOfBirth() != null) {
-                loanApplicationUpdate.setAge(DateTime.calculateAge(payload.getCustomerInfo().getDateOfBirth()));
+                LocalDate dob = payload.getCustomerInfo().getDateOfBirth();
+                loanApplicationUpdate.setAge(DateTime.calculateAge(dob));
             }
         }
         if (payload.getCicInfo() != null) {
@@ -431,6 +434,10 @@ public class ApplicationService {
         }
         if (payload.getLoanInfo() != null) {
             loanApplicationUpdate = loanApplicationStructMapper.updateLoanApplicationFromDto(payload.getLoanInfo(), loanApplication);
+            if (payload.getLoanInfo().getLoanProduct() != null && !payload.getLoanInfo().getLoanProduct().isBlank()) {
+                LoanProduct product = loanProductService.getProductByName(payload.getLoanInfo().getLoanProduct());
+                loanApplicationUpdate.setLoanProduct(product);
+            }
         }
         if (payload.getFinanceInfo() != null) {
             loanApplicationUpdate = loanApplicationStructMapper.updateLoanApplicationFromDto(payload.getFinanceInfo(), loanApplication);

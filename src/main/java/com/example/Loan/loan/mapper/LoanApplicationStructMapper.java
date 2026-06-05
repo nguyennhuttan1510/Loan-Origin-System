@@ -3,6 +3,7 @@ import com.example.Loan.loan.dto.*;
 import com.example.Loan.loan.model.Application;
 import org.mapstruct.BeanMapping;
 import org.mapstruct.Mapper;
+import org.mapstruct.Mapping;
 import org.mapstruct.MappingTarget;
 import org.mapstruct.NullValuePropertyMappingStrategy;
 
@@ -24,6 +25,7 @@ public interface LoanApplicationStructMapper {
 
         @BeanMapping(nullValuePropertyMappingStrategy =
                 NullValuePropertyMappingStrategy.IGNORE)
+        @Mapping(target = "loanProduct", ignore = true)
         Application updateLoanApplicationFromDto(
                 UpdateApplicationLoanInfo dto,
                 @MappingTarget Application entity

@@ -57,4 +57,8 @@ public class UpdateApplicationLoanInfo {
 
     private Application.InsurancePaymentMethod insurancePaymentMethod;
 
+    // ── Product lookup ────────────────────────────────────────────────────────────
+    @Size(max = 200, message = "Tên sản phẩm tối đa 200 ký tự")
+    private String loanProduct;   // matches LoanProduct.productName for lookup
+
 }
