@@ -269,6 +269,12 @@ public class Application {
     @Column(columnDefinition = "TEXT")
     private String assetsDetails;
 
+    @Column(name = "movable_assets", precision = 15, scale = 2)
+    private BigDecimal movableAssets;
+
+    @Column(name = "deposit_assets", precision = 15, scale = 2)
+    private BigDecimal depositAssets;
+
     /**
      * Có tài sản thế chấp không
      */
