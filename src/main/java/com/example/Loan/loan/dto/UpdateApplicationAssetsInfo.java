@@ -12,6 +12,14 @@ public class UpdateApplicationAssetsInfo {
     @Digits(integer = 15, fraction = 2, message = "Tổng giá trị tài sản không hợp lệ")
     private BigDecimal totalAssets;
 
+    @DecimalMin(value = "0.00", message = "Tài sản động sản không được âm")
+    @Digits(integer = 15, fraction = 2, message = "Tài sản động sản không hợp lệ")
+    private BigDecimal movableAssets;
+
+    @DecimalMin(value = "0.00", message = "Tiền gửi không được âm")
+    @Digits(integer = 15, fraction = 2, message = "Tiền gửi không hợp lệ")
+    private BigDecimal depositAssets;
+
     @Size(max = 10000, message = "Chi tiết tài sản tối đa 10000 ký tự")
     private String assetsDetails;
 

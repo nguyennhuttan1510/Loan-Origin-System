@@ -124,6 +124,8 @@ public class ApplicationFormDataResponse {
 
     // ── assets ───────────────────────────────────────────────────────────────────
     private Long   totalAssets;
+    private Long   movableAssets;
+    private Long   depositAssets;
     private String assetsDetails;
     private Boolean hasCollateral;
     private String collateralDescription;

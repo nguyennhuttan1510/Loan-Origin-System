@@ -148,7 +148,7 @@ public class ApplicationService {
                 .build());
         UUID borrowerId = gorResult.getUserCode();
 
-        LoanProduct loanProduct = loanProductService.getProduct(applicationRequest.getProductId());
+        LoanProduct loanProduct = loanProductService.getProductByName(applicationRequest.getProductName());
         Application loanApplication = Application.builder()
                 .applicationNumber(UUID.randomUUID().toString())
                 .borrowerId(borrowerId)
@@ -238,6 +238,8 @@ public class ApplicationService {
                 .emergencyContactRelationship(app.getEmergencyContactRelationship())
                 // assets
                 .totalAssets(app.getTotalAssets() != null ? app.getTotalAssets().longValue() : null)
+                .movableAssets(app.getMovableAssets() != null ? app.getMovableAssets().longValue() : null)
+                .depositAssets(app.getDepositAssets() != null ? app.getDepositAssets().longValue() : null)
                 .assetsDetails(app.getAssetsDetails())
                 .hasCollateral(app.getHasCollateral())
                 .collateralDescription(app.getCollateralDescription())
