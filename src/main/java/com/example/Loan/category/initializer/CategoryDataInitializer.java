@@ -4,6 +4,7 @@ import com.example.Loan.category.model.CategoryOption;
 import com.example.Loan.category.repository.CategoryOptionRepository;
 import com.example.Loan.loan.model.Application;
 import com.example.Loan.product.models.LoanProduct;
+import com.example.Loan.product.repository.LoanProductRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.boot.ApplicationArguments;
 import org.springframework.boot.ApplicationRunner;
@@ -17,6 +18,7 @@ import java.util.List;
 public class CategoryDataInitializer implements ApplicationRunner {
 
     private final CategoryOptionRepository repo;
+    private final LoanProductRepository productRepo;
 
     @Override
     public void run(ApplicationArguments args) {
@@ -168,10 +170,17 @@ public class CategoryDataInitializer implements ApplicationRunner {
                 opt("Thạc sĩ",            Application.EducationLevel.MASTER.name(),      null),
                 opt("Tiến sĩ",            Application.EducationLevel.DOCTORATE.name(),   null),
                 opt("Khác",                Application.EducationLevel.OTHER.name(),       null)));
+
+        seed("loan_products", getProducts());
     }
 
-    private void getProducts() {
 
+
+    private List<CategoryOption> getProducts() {
+        List<LoanProduct> loanProducts = productRepo.findAll();
+        return loanProducts.stream()
+                .map(product -> opt(product.getProductName(), product.getProductCode(), product.getDescription()))
+                .toList();
     }
 
     /** Skip if this categoryId already has rows (non-enum categories). */

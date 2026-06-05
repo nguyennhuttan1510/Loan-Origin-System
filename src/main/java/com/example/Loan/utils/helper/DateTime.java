@@ -16,6 +16,11 @@ public class DateTime {
         return Period.between(dateOfBirth, now).getYears();
     }
 
+    public static int calculateAge(LocalDate dateOfBirth) {
+        LocalDate now = LocalDate.now();
+        return Period.between(dateOfBirth, now).getYears();
+    }
+
     public static LocalDate convertToDate(String timestamp) {
         return Instant.parse(timestamp)
                 .atZone(ZoneId.systemDefault())
