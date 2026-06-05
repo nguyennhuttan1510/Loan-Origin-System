@@ -84,9 +84,9 @@ public class CategoryDataInitializer implements ApplicationRunner {
                 opt("Trả linh hoạt", Application.PrincipalRepaymentMethod.FLEXIBLE.name(),           null)));
 
         seed("repayment_method", List.of(
-                opt("Nộp tiền mặt", "cash", null),
-                opt("Chuyển khoản", "transfer", null),
-                opt("Tự động trừ tài khoản", "auto-debit", null)));
+                opt("Nộp tiền mặt", Application.RepaymentMethod.CASH.name(), null),
+                opt("Chuyển khoản", Application.RepaymentMethod.TRANSFER.name(), null),
+                opt("Tự động trừ tài khoản", Application.RepaymentMethod.AUTO.name(), null)));
 
         seed("collateral_type", List.of(
                 opt("Bất động sản",           Application.CollateralType.REAL_ESTATE.name(), null),

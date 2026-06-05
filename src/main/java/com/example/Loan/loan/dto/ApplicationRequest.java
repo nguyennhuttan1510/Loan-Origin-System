@@ -14,9 +14,9 @@ public class ApplicationRequest {
     /*
      * thông tin vay
      * */
-    @NotBlank(message = "Tên sản phẩm là bắt buộc")
-    @Size(max = 200)
-    private String productName;
+    @NotBlank(message = "Mã sản phẩm là bắt buộc")
+    @Size(max = 50)
+    private String productCode;
 
     @NotNull(message = "số tiền yêu cầu là bắt buộc")
     private BigDecimal requestAmount;

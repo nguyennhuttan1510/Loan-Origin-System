@@ -103,6 +103,10 @@ public class Application {
     private String repaymentSource;
 
     @Enumerated(EnumType.STRING)
+    @Column(name = "repayment_method", length = 50)
+    private RepaymentMethod repaymentMethod;
+
+    @Enumerated(EnumType.STRING)
     @Column(name = "principal_repayment_period", length = 30)
     private LoanProduct.RepaymentFrequency principalRepaymentPeriod;
 
@@ -909,6 +913,21 @@ public class Application {
         EQUAL,
         INSTALLMENT_METHOD,
         FLEXIBLE
+    }
+
+    /**
+     * Phương thức trả nợ
+     */
+    @Getter
+    public enum RepaymentMethod {
+        CASH("Nộp tiền mặt"),
+        TRANSFER("Chuyển khoản"),
+        AUTO("Tự động trừ tài khoản");
+
+        private final String vietnameseName;
+        RepaymentMethod(String vietnameseName) {
+            this.vietnameseName = vietnameseName;
+        }
     }
 
     /**

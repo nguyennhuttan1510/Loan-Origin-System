@@ -29,9 +29,9 @@ public class LoanProductService {
         return loanProductRepository.findLoanProductsById(id);
     }
 
-    public LoanProduct getProductByName(String productName) {
-        return loanProductRepository.findByProductName(productName)
-                .orElseThrow(() -> new IllegalArgumentException("Không tìm thấy sản phẩm: " + productName));
+    public LoanProduct getProductByCode(String productCode) {
+        return loanProductRepository.findByProductCode(productCode)
+                .orElseThrow(() -> new IllegalArgumentException("Không tìm thấy sản phẩm: " + productCode));
     }
 
     public DocumentProductResponse getDocumentRequiredProduct(Long productId) {

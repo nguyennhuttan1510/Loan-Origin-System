@@ -3,7 +3,6 @@ package com.example.Loan.loan.dto;
 import com.example.Loan.loan.model.Application;
 import com.example.Loan.product.models.LoanProduct;
 import jakarta.validation.constraints.*;
-import lombok.Builder;
 import lombok.Data;
 
 import java.math.BigDecimal;
@@ -58,7 +57,7 @@ public class UpdateApplicationLoanInfo {
     private Application.InsurancePaymentMethod insurancePaymentMethod;
 
     // ── Product lookup ────────────────────────────────────────────────────────────
-    @Size(max = 200, message = "Tên sản phẩm tối đa 200 ký tự")
-    private String loanProduct;   // matches LoanProduct.productName for lookup
+    @Size(max = 50, message = "Tên sản phẩm tối đa 50 ký tự")
+    private String productCode;   // matches LoanProduct.productName for lookup
 
 }

@@ -42,7 +42,6 @@ import org.springframework.transaction.annotation.Transactional;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
-import java.time.Period;
 import java.util.List;
 import java.util.UUID;
 
@@ -148,7 +147,7 @@ public class ApplicationService {
                 .build());
         UUID borrowerId = gorResult.getUserCode();
 
-        LoanProduct loanProduct = loanProductService.getProductByName(applicationRequest.getProductName());
+        LoanProduct loanProduct = loanProductService.getProductByCode(applicationRequest.getProductCode());
         Application loanApplication = Application.builder()
                 .applicationNumber(UUID.randomUUID().toString())
                 .borrowerId(borrowerId)
@@ -270,8 +269,8 @@ public class ApplicationService {
                         ? app.getCreditUtilizationRatio().doubleValue() : 0.0)
                 .inquiriesLast6Months(app.getInquiriesLast6Months())
                 // repayment
-                .repaymentMethod(app.getRequestedRepaymentFrequency() != null
-                        ? app.getRequestedRepaymentFrequency().name() : null)
+                .repaymentMethod(app.getRepaymentMethod() != null
+                        ? app.getRepaymentMethod().name() : null)
                 // auto score
                 .autoScoreCredit(app.getAutoScoreCredit() != null ? app.getAutoScoreCredit().doubleValue() : null)
                 .autoScoreIncome(app.getAutoScoreIncome() != null ? app.getAutoScoreIncome().doubleValue() : null)
@@ -436,8 +435,8 @@ public class ApplicationService {
         }
         if (payload.getLoanInfo() != null) {
             loanApplicationUpdate = loanApplicationStructMapper.updateLoanApplicationFromDto(payload.getLoanInfo(), loanApplication);
-            if (payload.getLoanInfo().getLoanProduct() != null && !payload.getLoanInfo().getLoanProduct().isBlank()) {
-                LoanProduct product = loanProductService.getProductByName(payload.getLoanInfo().getLoanProduct());
+            if (payload.getLoanInfo().getProductCode() != null && !payload.getLoanInfo().getProductCode().isBlank()) {
+                LoanProduct product = loanProductService.getProductByCode(payload.getLoanInfo().getProductCode());
                 loanApplicationUpdate.setLoanProduct(product);
             }
         }

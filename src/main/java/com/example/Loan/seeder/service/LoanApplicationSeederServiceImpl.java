@@ -70,7 +70,7 @@ public class LoanApplicationSeederServiceImpl implements SeederService{
                         .loanType("consumer").loanMethod(Application.LoanMethod.INSTALLMENT.name())
                         .repaymentSource("Lương hàng tháng")
                         .principalRepaymentPeriod(LoanProduct.RepaymentFrequency.MONTHLY.name()).interestRepaymentPeriod(LoanProduct.RepaymentFrequency.MONTHLY.name())
-                        .principalRepaymentMethod(Application.PrincipalRepaymentMethod.EQUAL.name()).repaymentMethod("auto-debit")
+                        .principalRepaymentMethod(Application.PrincipalRepaymentMethod.EQUAL.name()).repaymentMethod(Application.RepaymentMethod.AUTO.name())
                         .collateralType(Application.CollateralType.NONE.name()).collateralValue("0").insurancePackage(Application.InsurancePackage.A.name()).insurancePaymentMethod(Application.InsurancePaymentMethod.ANNUAL.name())
                         .build(),
 
@@ -107,7 +107,7 @@ public class LoanApplicationSeederServiceImpl implements SeederService{
                         .loanType("home").loanMethod(Application.LoanMethod.INSTALLMENT.name())
                         .repaymentSource("Lương + thu nhập cho thuê")
                         .principalRepaymentPeriod(LoanProduct.RepaymentFrequency.MONTHLY.name()).interestRepaymentPeriod(LoanProduct.RepaymentFrequency.MONTHLY.name())
-                        .principalRepaymentMethod(Application.PrincipalRepaymentMethod.EQUAL.name()).repaymentMethod("auto-debit")
+                        .principalRepaymentMethod(Application.PrincipalRepaymentMethod.EQUAL.name()).repaymentMethod(Application.RepaymentMethod.AUTO.name())
                         .collateralType(Application.CollateralType.REAL_ESTATE.name()).collateralValue("2000000000")
                         .collateralAddress("12 Nguyễn Văn Linh, Q7, TP.HCM").collateralOwnerType(Application.CollateralOwnerType.BORROWER.name())
                         .insurancePackage(Application.InsurancePackage.B.name()).insurancePaymentMethod(Application.InsurancePaymentMethod.ANNUAL.name())
@@ -146,7 +146,7 @@ public class LoanApplicationSeederServiceImpl implements SeederService{
                         .loanType("auto").loanMethod(Application.LoanMethod.INSTALLMENT.name())
                         .repaymentSource("Lương hàng tháng")
                         .principalRepaymentPeriod(LoanProduct.RepaymentFrequency.MONTHLY.name()).interestRepaymentPeriod(LoanProduct.RepaymentFrequency.MONTHLY.name())
-                        .principalRepaymentMethod(Application.PrincipalRepaymentMethod.EQUAL.name()).repaymentMethod("auto-debit")
+                        .principalRepaymentMethod(Application.PrincipalRepaymentMethod.EQUAL.name()).repaymentMethod(Application.RepaymentMethod.AUTO.name())
                         .collateralType(Application.CollateralType.VEHICLE.name()).collateralValue("700000000")
                         .collateralAddress("25 Hoàng Diệu, Ba Đình, Hà Nội").collateralOwnerType(Application.CollateralOwnerType.BORROWER.name())
                         .insurancePackage(Application.InsurancePackage.A.name()).insurancePaymentMethod(Application.InsurancePaymentMethod.LUMP_SUM.name())
@@ -186,7 +186,7 @@ public class LoanApplicationSeederServiceImpl implements SeederService{
                         .loanType("consumer").loanMethod(Application.LoanMethod.INSTALLMENT.name())
                         .repaymentSource("Thu nhập kinh doanh")
                         .principalRepaymentPeriod(LoanProduct.RepaymentFrequency.MONTHLY.name()).interestRepaymentPeriod(LoanProduct.RepaymentFrequency.MONTHLY.name())
-                        .principalRepaymentMethod(Application.PrincipalRepaymentMethod.EQUAL.name()).repaymentMethod("transfer")
+                        .principalRepaymentMethod(Application.PrincipalRepaymentMethod.EQUAL.name()).repaymentMethod(Application.RepaymentMethod.TRANSFER.name())
                         .collateralType(Application.CollateralType.NONE.name()).collateralValue("0").insurancePackage(Application.InsurancePackage.NONE.name())
                         .build(),
 
@@ -222,7 +222,7 @@ public class LoanApplicationSeederServiceImpl implements SeederService{
                         .loanType("study-abroad").loanMethod(Application.LoanMethod.INSTALLMENT.name())
                         .repaymentSource("Người bảo lãnh + thu nhập sau tốt nghiệp")
                         .principalRepaymentPeriod(LoanProduct.RepaymentFrequency.MONTHLY.name()).interestRepaymentPeriod(LoanProduct.RepaymentFrequency.MONTHLY.name())
-                        .principalRepaymentMethod(Application.PrincipalRepaymentMethod.EQUAL.name()).repaymentMethod("transfer")
+                        .principalRepaymentMethod(Application.PrincipalRepaymentMethod.EQUAL.name()).repaymentMethod(Application.RepaymentMethod.TRANSFER.name())
                         .collateralType(Application.CollateralType.NONE.name()).collateralValue("0").insurancePackage(Application.InsurancePackage.NONE.name())
                         .build(),
 
@@ -260,7 +260,7 @@ public class LoanApplicationSeederServiceImpl implements SeederService{
                         .loanType("home").loanMethod(Application.LoanMethod.INSTALLMENT.name())
                         .repaymentSource("Lương + thu nhập cho thuê")
                         .principalRepaymentPeriod(LoanProduct.RepaymentFrequency.MONTHLY.name()).interestRepaymentPeriod(LoanProduct.RepaymentFrequency.MONTHLY.name())
-                        .principalRepaymentMethod(Application.PrincipalRepaymentMethod.EQUAL.name()).repaymentMethod("auto-debit")
+                        .principalRepaymentMethod(Application.PrincipalRepaymentMethod.EQUAL.name()).repaymentMethod(Application.RepaymentMethod.AUTO.name())
                         .collateralType(Application.CollateralType.REAL_ESTATE.name()).collateralValue("1300000000")
                         .collateralAddress("56 Lê Hồng Phong, Thủ Dầu Một, Bình Dương").collateralOwnerType(Application.CollateralOwnerType.BORROWER.name())
                         .insurancePackage(Application.InsurancePackage.B.name()).insurancePaymentMethod(Application.InsurancePaymentMethod.ANNUAL.name())
@@ -300,7 +300,7 @@ public class LoanApplicationSeederServiceImpl implements SeederService{
                         .loanType("consumer").loanMethod(Application.LoanMethod.INSTALLMENT.name())
                         .repaymentSource("Thu nhập tự do")
                         .principalRepaymentPeriod(LoanProduct.RepaymentFrequency.MONTHLY.name()).interestRepaymentPeriod(LoanProduct.RepaymentFrequency.MONTHLY.name())
-                        .principalRepaymentMethod(Application.PrincipalRepaymentMethod.EQUAL.name()).repaymentMethod("transfer")
+                        .principalRepaymentMethod(Application.PrincipalRepaymentMethod.EQUAL.name()).repaymentMethod(Application.RepaymentMethod.TRANSFER.name())
                         .collateralType(Application.CollateralType.NONE.name()).collateralValue("0").insurancePackage(Application.InsurancePackage.NONE.name())
                         .build(),
 
@@ -336,7 +336,7 @@ public class LoanApplicationSeederServiceImpl implements SeederService{
                         .loanType("consumer").loanMethod(Application.LoanMethod.INSTALLMENT.name())
                         .repaymentSource("Thu nhập kinh doanh")
                         .principalRepaymentPeriod(LoanProduct.RepaymentFrequency.MONTHLY.name()).interestRepaymentPeriod(LoanProduct.RepaymentFrequency.MONTHLY.name())
-                        .principalRepaymentMethod(Application.PrincipalRepaymentMethod.EQUAL.name()).repaymentMethod("transfer")
+                        .principalRepaymentMethod(Application.PrincipalRepaymentMethod.EQUAL.name()).repaymentMethod(Application.RepaymentMethod.TRANSFER.name())
                         .collateralType(Application.CollateralType.NONE.name()).collateralValue("0").insurancePackage(Application.InsurancePackage.NONE.name())
                         .build(),
 
@@ -372,7 +372,7 @@ public class LoanApplicationSeederServiceImpl implements SeederService{
                         .loanType("consumer").loanMethod(Application.LoanMethod.INSTALLMENT.name())
                         .repaymentSource("Trợ cấp xã hội")
                         .principalRepaymentPeriod(LoanProduct.RepaymentFrequency.MONTHLY.name()).interestRepaymentPeriod(LoanProduct.RepaymentFrequency.MONTHLY.name())
-                        .principalRepaymentMethod(Application.PrincipalRepaymentMethod.EQUAL.name()).repaymentMethod("cash")
+                        .principalRepaymentMethod(Application.PrincipalRepaymentMethod.EQUAL.name()).repaymentMethod(Application.RepaymentMethod.CASH.name())
                         .collateralType(Application.CollateralType.NONE.name()).collateralValue("0").insurancePackage(Application.InsurancePackage.NONE.name())
                         .build(),
 
@@ -411,7 +411,7 @@ public class LoanApplicationSeederServiceImpl implements SeederService{
                         .loanType("consumer").loanMethod(Application.LoanMethod.INSTALLMENT.name())
                         .repaymentSource("Lương hàng tháng")
                         .principalRepaymentPeriod(LoanProduct.RepaymentFrequency.MONTHLY.name()).interestRepaymentPeriod(LoanProduct.RepaymentFrequency.MONTHLY.name())
-                        .principalRepaymentMethod(Application.PrincipalRepaymentMethod.EQUAL.name()).repaymentMethod("auto-debit")
+                        .principalRepaymentMethod(Application.PrincipalRepaymentMethod.EQUAL.name()).repaymentMethod(Application.RepaymentMethod.AUTO.name())
                         .collateralType(Application.CollateralType.NONE.name()).collateralValue("0").insurancePackage(Application.InsurancePackage.A.name()).insurancePaymentMethod(Application.InsurancePaymentMethod.ANNUAL.name())
                         .build()
         );
